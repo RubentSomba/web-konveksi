@@ -180,28 +180,6 @@ export default function Welcome({ auth }) {
                                 ))}
                             </ul>
 
-                            {/* Tombol Login Admin */}
-                            <div className="flex items-center gap-3">
-                                {auth?.user ? (
-                                    <Link
-                                        href={route('dashboard')}
-                                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl shadow-md hover:shadow-blue-300 hover:from-blue-700 hover:to-blue-800 transition-all duration-200"
-                                    >
-                                        Dashboard
-                                    </Link>
-                                ) : (
-                                    <Link
-                                        href={route('login')}
-                                        id="btn-login-admin"
-                                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl shadow-md hover:shadow-blue-300 hover:from-blue-700 hover:to-blue-800 transition-all duration-200"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
-                                        </svg>
-                                        Login Admin
-                                    </Link>
-                                )}
-                            </div>
                         </div>
                     </div>
                 </nav>
@@ -522,7 +500,13 @@ export default function Welcome({ auth }) {
 
                         {/* Garis Bawah Footer */}
                         <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                            <p>© {new Date().getFullYear()} KonveksiPro. Seluruh hak cipta dilindungi undang-undang.</p>
+                            <p>
+                                © {new Date().getFullYear()}{' '}
+                                <Link href={route('login')} className="hover:text-slate-300 transition-colors cursor-default">
+                                    KonveksiPro
+                                </Link>
+                                . Seluruh hak cipta dilindungi undang-undang.
+                            </p>
                             <p className="flex items-center gap-1">
                                 Dibuat dengan
                                 <span className="text-red-400">&#9829;</span>
