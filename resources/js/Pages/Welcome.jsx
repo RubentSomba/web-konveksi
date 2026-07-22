@@ -242,7 +242,7 @@ const testimoni = [
         id: 'testimoni-3',
         nama: 'Bpk. Hendra Kusuma',
         instansi: 'Bendahara DPC Partai Rakyat Maju',
-        pesan: 'Kaos partai kami untuk kampanye pilkada kemarin selesai super cepat, padahal jumlahnya ribuan pcs. Sablon tidak pecah dan warna tetap cerah. Terima kasih KonveksiPro!',
+        pesan: 'Kaos partai kami untuk kampanye pilkada kemarin selesai super cepat, padahal jumlahnya ribuan pcs. Sablon tidak pecah dan warna tetap cerah. Terima kasih KonveksiKini!',
         bintang: 5,
     },
 ];
@@ -548,7 +548,7 @@ export default function Welcome({ auth }) {
                                     Konveksi Profesional dengan Kapasitas Produksi Besar
                                 </h2>
                                 <p className="text-slate-500 text-base leading-relaxed mb-6">
-                                    <strong className="text-slate-700">KonveksiPro</strong> berdiri sejak tahun 2026 sebagai unit usaha konveksi yang bergerak di bidang produksi seragam, jas almamater, kaos partai, dan pakaian kerja skala besar. Kami melayani klien dari segmen institusi pendidikan, pemerintahan, partai politik, dan korporasi.
+                                    <strong className="text-slate-700">KonveksiKini</strong> berdiri sejak tahun 2026 sebagai unit usaha konveksi yang bergerak di bidang produksi seragam, jas almamater, kaos partai, dan pakaian kerja skala besar. Kami melayani klien dari segmen institusi pendidikan, pemerintahan, partai politik, dan korporasi.
                                 </p>
                                 <p className="text-slate-500 text-base leading-relaxed mb-8">
                                     Dengan fasilitas produksi modern dan tim yang berpengalaman, kami mampu mengerjakan pesanan dalam jumlah besar dengan standar kualitas yang konsisten. Setiap produk melewati proses quality control ketat sebelum sampai ke tangan pelanggan.
