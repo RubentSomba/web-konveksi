@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 // ============================================================
 // IKON SVG
@@ -183,14 +183,6 @@ const fitur = [
     },
 ];
 
-const portofolio = [
-    { id: 'porto-1', judul: 'Jas Almamater Universitas', kategori: 'Jas Almamater', src: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80' },
-    { id: 'porto-2', judul: 'Seragam Karyawan Pabrik', kategori: 'Seragam PDH', src: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80' },
-    { id: 'porto-3', judul: 'Kaos Acara Komunitas', kategori: 'Kaos Partai', src: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80' },
-    { id: 'porto-4', judul: 'Jaket Tim Lapangan', kategori: 'Jaket', src: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80' },
-    { id: 'porto-5', judul: 'Wearpack Safety Tambang', kategori: 'Seragam PDL', src: 'https://images.unsplash.com/photo-1593030761757-71fae45fa0e5?auto=format&fit=crop&w=600&q=80' },
-    { id: 'porto-6', judul: 'Jas Eksekutif Perusahaan', kategori: 'Jas Kampus', src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80' },
-];
 
 const alurPemesanan = [
     {
@@ -313,7 +305,7 @@ function FaqItem({ item }) {
 // ============================================================
 // KOMPONEN UTAMA
 // ============================================================
-export default function Welcome({ auth }) {
+export default function Welcome({ auth, portfolios }) {
     const nomorWA = '6281234567890';
     const pesanWA = encodeURIComponent(
         'Halo, saya ingin konsultasi mengenai jasa konveksi Anda. Mohon informasinya.'
@@ -321,6 +313,20 @@ export default function Welcome({ auth }) {
     const linkWA = `https://wa.me/${nomorWA}?text=${pesanWA}`;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+    const scrollContainerRef = useRef(null);
+
+    const scrollLeft = () => {
+        if (scrollContainerRef.current) {
+            scrollContainerRef.current.scrollBy({ left: -350, behavior: 'smooth' });
+        }
+    };
+
+    const scrollRight = () => {
+        if (scrollContainerRef.current) {
+            scrollContainerRef.current.scrollBy({ left: 350, behavior: 'smooth' });
+        }
+    };
+    
     const navItems = [
         { label: 'Beranda', href: '#beranda' },
         { label: 'Layanan', href: '#layanan' },
@@ -720,7 +726,7 @@ export default function Welcome({ auth }) {
                 <section id="portofolio" className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/60">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                        <div className="text-center mb-14">
+                        <div className="text-center mb-8">
                             <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
                                 Hasil Karya Kami
                             </span>
@@ -732,42 +738,76 @@ export default function Welcome({ auth }) {
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {portofolio.map((item) => (
-                                <div
-                                    key={item.id}
-                                    id={item.id}
-                                    className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-xl transition-all duration-300"
+                        {/* Tombol Navigasi Kiri & Kanan (Hanya Muncul Jika Ada Data) */}
+                        {portfolios.length > 0 && (
+                            <div className="flex justify-end gap-3 mb-6">
+                                <button
+                                    onClick={scrollLeft}
+                                    className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 shadow-sm transition-all"
+                                    aria-label="Geser ke kiri"
                                 >
-                                    <div className="overflow-hidden bg-slate-100">
-                                        <img
-                                            src={item.src}
-                                            alt={item.judul}
-                                            className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                                            loading="lazy"
-                                        />
-                                    </div>
-                                    <div className="p-5">
-                                        <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full mb-1.5">
-                                            {item.kategori}
-                                        </span>
-                                        <h3 className="text-sm font-bold text-slate-800">{item.judul}</h3>
-                                    </div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                                    </svg>
+                                </button>
+                                <button
+                                    onClick={scrollRight}
+                                    className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 shadow-sm transition-all"
+                                    aria-label="Geser ke kanan"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                                    </svg>
+                                </button>
+                            </div>
+                        )}
+
+                        {/* Area Scroll Horizontal */}
+                        <div 
+                            ref={scrollContainerRef}
+                            className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory scroll-smooth" 
+                            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                        >
+                            {portfolios.length === 0 ? (
+                                <div className="w-full text-center py-12 border-2 border-dashed border-slate-200 rounded-3xl">
+                                    <p className="text-slate-500">Belum ada portofolio yang diunggah.</p>
                                 </div>
-                            ))}
+                            ) : (
+                                portfolios.map((item) => (
+                                    <div
+                                        key={item.id}
+                                        id={`porto-${item.id}`}
+                                        className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-xl transition-all duration-300 min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0 snap-center"
+                                    >
+                                        <div className="overflow-hidden bg-slate-100">
+                                            <img
+                                                src={item.gambar}
+                                                alt={item.judul}
+                                                className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500"
+                                                loading="lazy"
+                                            />
+                                        </div>
+                                        <div className="p-6">
+                                            <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full mb-2">
+                                                {item.kategori}
+                                            </span>
+                                            <h3 className="text-base font-bold text-slate-800 line-clamp-1">{item.judul}</h3>
+                                        </div>
+                                    </div>
+                                ))
+                            )}
                         </div>
 
-                        <div className="text-center mt-10">
+                        {/* CTA Minta Katalog */}
+                        <div className="text-center mt-4">
                             <a
                                 href={linkWA}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold rounded-xl transition-all duration-200"
                             >
-                                Lihat Semua Portofolio
-                                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                                </svg>
+                                Minta Katalog Lengkap
+                                <IconWA />
                             </a>
                         </div>
                     </div>
