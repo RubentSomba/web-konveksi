@@ -985,16 +985,21 @@ export default function Welcome({ auth }) {
                                 </ul>
                             </div>
 
-                            {/* Kontak */}
+                            {/* Kontak & Jam Operasional */}
                             <div>
                                 <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-widest">Hubungi Kami</h4>
-                                <ul className="space-y-3 text-sm">
+                                <ul className="space-y-3 text-sm mb-6">
                                     <li className="flex items-start gap-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 mt-0.5 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                                         </svg>
-                                        <span>Jl. Pahlawan No. 123, Malang, Jawa Timur, 65119</span>
+                                        <div>
+                                            <span>Jl. Pahlawan No. 123, Malang, Jawa Timur, 65119</span>
+                                            <a href="https://maps.app.goo.gl/" target="_blank" rel="noopener noreferrer" className="block text-blue-400 hover:text-blue-300 mt-1 text-xs underline">
+                                                Lihat di Google Maps
+                                            </a>
+                                        </div>
                                     </li>
                                     <li className="flex items-center gap-2">
                                         <span className="text-green-400 flex-shrink-0"><IconWA /></span>
@@ -1011,6 +1016,13 @@ export default function Welcome({ auth }) {
                                         </a>
                                     </li>
                                 </ul>
+
+                                <h4 className="text-white font-bold mb-3 text-sm uppercase tracking-widest">Jam Operasional</h4>
+                                <div className="text-sm text-slate-400 space-y-1.5">
+                                    <div className="flex justify-between"><span>Senin - Jumat</span> <span className="text-slate-300">08:00 - 17:00</span></div>
+                                    <div className="flex justify-between"><span>Sabtu</span> <span className="text-slate-300">08:00 - 14:00</span></div>
+                                    <div className="flex justify-between text-red-400"><span>Minggu</span> <span>Tutup</span></div>
+                                </div>
                             </div>
                         </div>
 
