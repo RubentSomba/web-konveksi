@@ -283,7 +283,7 @@ const faqData = [
     {
         id: 'faq-5',
         pertanyaan: 'Apakah pengiriman tersedia ke seluruh Indonesia?',
-        jawaban: 'Ya, kami melayani pengiriman ke seluruh wilayah Indonesia melalui jasa ekspedisi terpercaya. Untuk area Jabodetabek, tersedia layanan free ongkir dengan minimum order tertentu.',
+        jawaban: 'Ya, kami melayani pengiriman ke seluruh wilayah Indonesia melalui jasa ekspedisi terpercaya. Untuk area Jatim, tersedia layanan free ongkir dengan minimum order tertentu.',
     },
 ];
 
@@ -450,7 +450,13 @@ export default function Welcome({ auth }) {
                 ======================================== */}
                 <section
                     id="beranda"
-                    className="relative bg-slate-900 pt-20 pb-24 lg:pt-32 lg:pb-36 border-b border-slate-800"
+                    className="relative pt-20 pb-24 lg:pt-32 lg:pb-36 border-b border-slate-800"
+                    style={{
+                        backgroundImage: "linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('images/hero_beranda.jpg')",
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        backgroundAttachment: 'scroll'
+                    }}
                 >
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
@@ -985,7 +991,7 @@ export default function Welcome({ auth }) {
                                 </ul>
                             </div>
 
-                            {/* Kontak & Jam Operasional */}
+                            {/* Kontak */}
                             <div>
                                 <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-widest">Hubungi Kami</h4>
                                 <ul className="space-y-3 text-sm mb-6">
