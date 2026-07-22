@@ -1,7 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 
 // ============================================================
-// IKON SVG — Digunakan di berbagai seksi
+// IKON SVG — Digunakan di berbagai section
 // ============================================================
 const IconShirt = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -124,7 +124,7 @@ const fitur = [
 // KOMPONEN UTAMA
 // ============================================================
 export default function Welcome({ auth }) {
-    const nomorWA = '6281234567890'; // Ganti dengan nomor WhatsApp bisnis Anda
+    const nomorWA = '6281234567890';
     const pesanWA = encodeURIComponent(
         'Halo, saya ingin konsultasi mengenai jasa konveksi Anda. Mohon informasinya.'
     );
@@ -153,7 +153,7 @@ export default function Welcome({ auth }) {
                                 </div>
                                 <div className="leading-tight">
                                     <span className="block text-lg font-extrabold text-slate-800 tracking-tight">
-                                        KonveksiPro
+                                        KonveksiKini
                                     </span>
                                     <span className="block text-xs text-blue-600 font-medium -mt-0.5">
                                         Solusi Seragam B2B
@@ -212,7 +212,7 @@ export default function Welcome({ auth }) {
                                 {/* Badge */}
                                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-500/20 border border-blue-400/30 rounded-full text-blue-300 text-xs font-semibold uppercase tracking-widest mb-6">
                                     <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-                                    Terpercaya Sejak 2010
+                                    Terpercaya Sejak 2026
                                 </div>
 
                                 {/* Judul Utama */}
@@ -309,7 +309,7 @@ export default function Welcome({ auth }) {
                                         Garansi Kualitas
                                     </div>
                                     <div className="absolute -bottom-4 -left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-lg shadow-blue-600/30 -rotate-2">
-                                        Free Ongkir Jabodetabek
+                                        Free Ongkir Jatim
                                     </div>
                                 </div>
                             </div>
@@ -448,7 +448,7 @@ export default function Welcome({ auth }) {
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M9 3H5.5L2 7l3 2 1-1.5V20h12V7.5L19 9l3-2-3.5-4H14s-.5 2-2.5 2S9 3 9 3Z" />
                                         </svg>
                                     </div>
-                                    <span className="text-white font-extrabold text-lg">KonveksiPro</span>
+                                    <span className="text-white font-extrabold text-lg">KonveksiKini</span>
                                 </div>
                                 <p className="text-sm leading-relaxed text-slate-400">
                                     Mitra konveksi terpercaya untuk seragam, jas almamater, dan kaos partai. Kualitas premium dengan harga pabrik langsung.
@@ -478,7 +478,7 @@ export default function Welcome({ auth }) {
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                                         </svg>
-                                        <span>Jl. Industri Raya No. 123, Jakarta Selatan, 12345</span>
+                                        <span>Jl. Pahlawan No. 123, Malang, Jawa Timur, 65119</span>
                                     </li>
                                     <li className="flex items-center gap-2">
                                         <IconWA />
@@ -490,8 +490,8 @@ export default function Welcome({ auth }) {
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
                                         </svg>
-                                        <a href="mailto:info@konveksipro.id" className="hover:text-blue-400 transition-colors">
-                                            info@konveksipro.id
+                                        <a href="mailto:info@konveksikini.id" className="hover:text-blue-400 transition-colors">
+                                            info@konveksikini.id
                                         </a>
                                     </li>
                                 </ul>
@@ -503,7 +503,7 @@ export default function Welcome({ auth }) {
                             <p>
                                 © {new Date().getFullYear()}{' '}
                                 <Link href={route('login')} className="hover:text-slate-300 transition-colors cursor-default">
-                                    KonveksiPro
+                                    KonveksiKini
                                 </Link>
                                 . Seluruh hak cipta dilindungi undang-undang.
                             </p>
