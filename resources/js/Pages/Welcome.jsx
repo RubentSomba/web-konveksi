@@ -87,15 +87,14 @@ const IconQuote = () => (
 );
 
 // ============================================================
-// DATA KONTEN
+// DATA KONTEN STATIS
 // ============================================================
 const layanan = [
     {
         id: 'layanan-jas-almamater',
         icon: <IconSuit />,
         judul: 'Jas Almamater',
-        deskripsi:
-            'Produksi jas almamater berkualitas tinggi untuk universitas, sekolah, dan organisasi. Pilihan bahan premium dengan jahitan rapi dan presisi.',
+        deskripsi: 'Produksi jas almamater berkualitas tinggi untuk universitas, sekolah, dan organisasi. Pilihan bahan premium dengan jahitan rapi dan presisi.',
         badge: 'Terlaris',
         warnaBadge: 'bg-blue-100 text-blue-700',
     },
@@ -103,8 +102,7 @@ const layanan = [
         id: 'layanan-seragam-pdh',
         icon: <IconShirt />,
         judul: 'Seragam PDH / PDL',
-        deskripsi:
-            'Seragam Pakaian Dinas Harian dan Lapangan untuk instansi pemerintah, perusahaan, hingga organisasi kemasyarakatan dengan standar kerapian tinggi.',
+        deskripsi: 'Seragam Pakaian Dinas Harian dan Lapangan untuk instansi pemerintah, perusahaan, hingga organisasi kemasyarakatan dengan standar kerapian tinggi.',
         badge: 'Populer',
         warnaBadge: 'bg-indigo-100 text-indigo-700',
     },
@@ -112,8 +110,7 @@ const layanan = [
         id: 'layanan-kaos-partai',
         icon: <IconFlag />,
         judul: 'Kaos Partai',
-        deskripsi:
-            'Produksi kaos partai dan kampanye dalam jumlah besar. Sablon berkualitas, warna tajam, dan pengerjaan cepat untuk logistik kampanye Anda.',
+        deskripsi: 'Produksi kaos partai dan kampanye dalam jumlah besar. Sablon berkualitas, warna tajam, dan pengerjaan cepat untuk logistik kampanye Anda.',
         badge: 'Cepat',
         warnaBadge: 'bg-sky-100 text-sky-700',
     },
@@ -121,8 +118,7 @@ const layanan = [
         id: 'layanan-jaket-wearpack',
         icon: <IconJacket />,
         judul: 'Jaket / Wearpack',
-        deskripsi:
-            'Jaket komunitas, jaket organisasi, hingga wearpack safety untuk kebutuhan industri. Bahan tebal dan nyaman dengan desain sesuai permintaan.',
+        deskripsi: 'Jaket komunitas, jaket organisasi, hingga wearpack safety untuk kebutuhan industri. Bahan tebal dan nyaman dengan desain sesuai permintaan.',
         badge: 'Baru',
         warnaBadge: 'bg-emerald-100 text-emerald-700',
     },
@@ -182,7 +178,6 @@ const fitur = [
         bg: 'bg-teal-50',
     },
 ];
-
 
 const alurPemesanan = [
     {
@@ -279,9 +274,6 @@ const faqData = [
     },
 ];
 
-// ============================================================
-// KOMPONEN FAQ ITEM
-// ============================================================
 function FaqItem({ item }) {
     const [open, setOpen] = useState(false);
     return (
@@ -305,14 +297,12 @@ function FaqItem({ item }) {
 // ============================================================
 // KOMPONEN UTAMA
 // ============================================================
-export default function Welcome({ auth, portfolios }) {
-    const nomorWA = '6281234567890';
-    const pesanWA = encodeURIComponent(
-        'Halo, saya ingin konsultasi mengenai jasa konveksi Anda. Mohon informasinya.'
-    );
+export default function Welcome({ auth, portfolios, settings }) {
+    const nomorWA = settings.contact_wa || '6281234567890';
+    const pesanWA = encodeURIComponent('Halo, saya ingin konsultasi mengenai jasa konveksi Anda. Mohon informasinya.');
     const linkWA = `https://wa.me/${nomorWA}?text=${pesanWA}`;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+    
     const scrollContainerRef = useRef(null);
 
     const scrollLeft = () => {
@@ -329,6 +319,7 @@ export default function Welcome({ auth, portfolios }) {
     
     const navItems = [
         { label: 'Beranda', href: '#beranda' },
+        { label: 'Tentang Kami', href: '#tentang-kami' },
         { label: 'Layanan', href: '#layanan' },
         { label: 'Portofolio', href: '#portofolio' },
         { label: 'Cara Pesan', href: '#cara-pesan' },
@@ -341,23 +332,12 @@ export default function Welcome({ auth, portfolios }) {
             <Head title="Konveksi Seragam & Jas Almamater | KonveksiKini — Solusi B2B Terpercaya" />
 
             <div className="min-h-screen bg-white font-sans antialiased">
-
-                {/* ========================================
-                    NAVBAR
-                ======================================== */}
-                <nav
-                    id="navbar"
-                    className="sticky top-0 z-[9999] bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm"
-                >
+                <nav id="navbar" className="fixed top-0 left-0 right-0 z-[9999] bg-white border-b border-slate-100 shadow-sm w-full">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex items-center justify-between h-16 lg:h-20 gap-4">
-
-                            {/* Logo */}
                             <a href="#beranda" id="logo-brand" className="flex items-center gap-3 group flex-shrink-0">
                                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center shadow-md group-hover:shadow-blue-300 transition-shadow duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 3H5.5L2 7l3 2 1-1.5V20h12V7.5L19 9l3-2-3.5-4H14s-.5 2-2.5 2S9 3 9 3Z" />
-                                    </svg>
+                                    <IconShirt className="w-6 h-6 text-white" />
                                 </div>
                                 <div className="leading-tight">
                                     <span className="block text-lg font-extrabold text-slate-800 tracking-tight">KonveksiKini</span>
@@ -365,85 +345,47 @@ export default function Welcome({ auth, portfolios }) {
                                 </div>
                             </a>
 
-                            {/* Menu Tengah — Desktop */}
                             <ul className="hidden xl:flex items-center gap-0.5">
                                 {navItems.map((item) => (
                                     <li key={item.label}>
-                                        <a
-                                            href={item.href}
-                                            className="px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 whitespace-nowrap"
-                                        >
+                                        <a href={item.href} className="px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 whitespace-nowrap">
                                             {item.label}
                                         </a>
                                     </li>
                                 ))}
                             </ul>
 
-                            {/* Kanan: WA + Hamburger */}
                             <div className="flex items-center gap-3 flex-shrink-0">
-                                <a
-                                    href={linkWA}
-                                    id="btn-wa-navbar"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-green-500 hover:bg-green-400 rounded-xl shadow-md hover:shadow-green-300 transition-all duration-200"
-                                >
-                                    <IconWA />
-                                    WhatsApp
+                                <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-green-500 hover:bg-green-400 rounded-xl shadow-md transition-all duration-200">
+                                    <IconWA /> WhatsApp
                                 </a>
                                 {auth?.user ? (
-                                    <Link
-                                        href={route('dashboard')}
-                                        className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl shadow-md hover:shadow-blue-300 hover:from-blue-700 hover:to-blue-800 transition-all duration-200"
-                                    >
+                                    <Link href={route('dashboard')} className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl shadow-md transition-all duration-200">
                                         Dashboard
                                     </Link>
                                 ) : null}
-                                <button
-                                    id="btn-hamburger"
-                                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                                    className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200"
-                                    aria-label="Toggle menu navigasi"
-                                >
+                                <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="xl:hidden relative z-[99999] inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 focus:outline-none transition-all duration-200">
                                     {mobileMenuOpen ? (
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                                     ) : (
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
                                     )}
                                 </button>
                             </div>
                         </div>
 
-                        {/* Mobile Dropdown Menu */}
-                        <div className={`xl:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-                            mobileMenuOpen ? 'max-h-96 opacity-100 pb-4' : 'max-h-0 opacity-0'
-                        }`}>
-                            <ul className="flex flex-col gap-1 pt-2 border-t border-slate-100">
+                        <div className={`xl:hidden absolute top-full left-0 w-full bg-white border-b border-slate-100 shadow-xl overflow-hidden transition-all duration-300 ease-in-out ${mobileMenuOpen ? 'max-h-96 opacity-100 py-4' : 'max-h-0 opacity-0'}`}>
+                            <ul className="flex flex-col gap-1 px-4">
                                 {navItems.map((item) => (
                                     <li key={item.label}>
-                                        <a
-                                            href={item.href}
-                                            onClick={() => setMobileMenuOpen(false)}
-                                            className="block px-4 py-2.5 text-sm font-medium text-slate-600 rounded-lg hover:text-blue-600 hover:bg-blue-50 transition-all duration-200"
-                                        >
+                                        <a href={item.href} onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3 text-sm font-bold text-slate-700 rounded-lg hover:text-blue-600 hover:bg-blue-50 transition-all duration-200">
                                             {item.label}
                                         </a>
                                     </li>
                                 ))}
-                                <li className="pt-2">
-                                    <a
-                                        href={linkWA}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={() => setMobileMenuOpen(false)}
-                                        className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-green-500 hover:bg-green-400 rounded-lg transition-all duration-200"
-                                    >
-                                        <IconWA />
-                                        Hubungi via WhatsApp
+                                <li className="pt-3 mt-2 border-t border-slate-100">
+                                    <a href={linkWA} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-semibold text-white bg-green-500 hover:bg-green-400 rounded-xl transition-all duration-200 w-full">
+                                        <IconWA /> Hubungi via WhatsApp
                                     </a>
                                 </li>
                             </ul>
@@ -451,87 +393,37 @@ export default function Welcome({ auth, portfolios }) {
                     </div>
                 </nav>
 
-                {/* ========================================
-                    HERO SECTION (Clean B2B Style)
-                ======================================== */}
-                <section
-                    id="beranda"
-                    className="relative pt-20 pb-24 lg:pt-32 lg:pb-36 border-b border-slate-800"
-                    style={{
-                        backgroundImage: "linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('images/hero_beranda.jpg')",
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                        backgroundAttachment: 'scroll'
-                    }}
-                >
+                <section id="beranda" className="relative pt-32 pb-24 lg:pt-32 lg:pb-36 border-b border-slate-800" style={{ backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('${settings.hero_bg || 'images/hero_beranda.jpg'}')`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'scroll' }}>
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-
-                            {/* Teks */}
                             <div className="flex-1 text-center lg:text-left">
                                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-300 text-xs font-semibold uppercase tracking-widest mb-6">
                                     <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                                    Terpercaya Sejak 2018
+                                    {settings.hero_badge}
                                 </div>
-
                                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6">
-                                    Solusi Konveksi{' '}
-                                    <span className="text-blue-400">
-                                        Seragam & Jas Almamater
-                                    </span>{' '}
-                                    Partai Besar
+                                    {settings.hero_title}
                                 </h1>
-
                                 <p className="text-slate-300 text-lg lg:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10">
-                                    Mitra produksi seragam profesional untuk instansi, universitas, perusahaan, dan partai politik. Kualitas premium, harga pabrik, pengerjaan tepat waktu.
+                                    {settings.hero_description}
                                 </p>
-
                                 <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                                    <a
-                                        href={linkWA}
-                                        id="btn-cta-wa-hero"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-2xl shadow-lg shadow-green-900/30 transform hover:-translate-y-0.5 transition-all duration-200"
-                                    >
-                                        <IconWA />
-                                        Konsultasi Gratis via WA
+                                    <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-2xl shadow-lg shadow-green-900/30 transform hover:-translate-y-0.5 transition-all duration-200">
+                                        <IconWA /> Konsultasi Gratis via WA
                                     </a>
-                                    <a
-                                        href="#layanan"
-                                        id="btn-lihat-layanan"
-                                        className="inline-flex items-center gap-2 px-8 py-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-base rounded-2xl transition-all duration-200"
-                                    >
+                                    <a href="#layanan" id="btn-lihat-layanan" className="inline-flex items-center gap-2 px-8 py-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-base rounded-2xl transition-all duration-200">
                                         Lihat Layanan
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="m19 9-7 7-7-7" />
-                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="m19 9-7 7-7-7" /></svg>
                                     </a>
-                                </div>
-
-                                <div className="flex items-center justify-center lg:justify-start gap-8 mt-12 pt-8 border-t border-slate-800">
-                                    {[
-                                        { nilai: '500+', label: 'Klien Puas' },
-                                        { nilai: '50K+', label: 'Pcs Diproduksi' },
-                                        { nilai: '100%', label: 'Garansi Kualitas' },
-                                    ].map((stat) => (
-                                        <div key={stat.label} className="text-center">
-                                            <div className="text-2xl font-extrabold text-white">{stat.nilai}</div>
-                                            <div className="text-xs text-slate-400 mt-0.5">{stat.label}</div>
-                                        </div>
-                                    ))}
                                 </div>
                             </div>
-
-                            {/* Visual Kanan */}
+                            
                             <div className="flex-shrink-0 w-full max-w-sm lg:max-w-md">
                                 <div className="relative">
                                     <div className="bg-slate-800/80 border border-slate-700/80 rounded-3xl p-8 shadow-2xl">
                                         <div className="text-center">
                                             <div className="w-20 h-20 mx-auto mb-6 bg-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 3H5.5L2 7l3 2 1-1.5V20h12V7.5L19 9l3-2-3.5-4H14s-.5 2-2.5 2S9 3 9 3Z" />
-                                                </svg>
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 3H5.5L2 7l3 2 1-1.5V20h12V7.5L19 9l3-2-3.5-4H14s-.5 2-2.5 2S9 3 9 3Z" /></svg>
                                             </div>
                                             <h3 className="text-white font-bold text-xl mb-2">Produksi Massal</h3>
                                             <p className="text-slate-400 text-sm">Minimum order 50 pcs dengan harga kompetitif</p>
@@ -545,36 +437,23 @@ export default function Welcome({ auth, portfolios }) {
                                                 'Pengiriman ke Seluruh Indonesia',
                                             ].map((poin) => (
                                                 <div key={poin} className="flex items-center gap-2.5 text-slate-300 text-sm">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                                        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-                                                    </svg>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
                                                     <span>{poin}</span>
                                                 </div>
                                             ))}
                                         </div>
                                     </div>
-                                    {/* Badge Lurus & Rapi */}
-                                    <div className="absolute -top-3 right-4 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md border border-green-500">
-                                        Garansi Kualitas
-                                    </div>
-                                    <div className="absolute -bottom-3 left-4 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md border border-blue-500">
-                                        Free Ongkir Jatim
-                                    </div>
+                                    <div className="absolute -top-3 right-4 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md border border-green-500">Garansi Kualitas</div>
+                                    <div className="absolute -bottom-3 left-4 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md border border-blue-500">Free Ongkir Jatim</div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </section>
 
-                {/* ========================================
-                    TENTANG KAMI
-                ======================================== */}
                 <section id="tentang-kami" className="py-20 lg:py-28 bg-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-
-                            {/* Visual Kiri */}
                             <div className="flex-shrink-0 w-full max-w-md">
                                 <div className="relative">
                                     <div className="bg-slate-900 rounded-3xl p-8 text-white shadow-xl border border-slate-800">
@@ -594,85 +473,40 @@ export default function Welcome({ auth, portfolios }) {
                                     </div>
                                 </div>
                             </div>
-
-                            {/* Teks Kanan */}
+                            
                             <div className="flex-1">
                                 <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
                                     Tentang Kami
                                 </span>
                                 <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-5 leading-tight">
-                                    Konveksi Profesional dengan Kapasitas Produksi Besar
+                                    {settings.about_title}
                                 </h2>
                                 <p className="text-slate-500 text-base leading-relaxed mb-6">
-                                    <strong className="text-slate-700">KonveksiKini</strong> berdiri sejak tahun 2018 sebagai unit usaha konveksi yang bergerak di bidang produksi seragam, jas almamater, kaos partai, dan pakaian kerja skala besar. Kami melayani klien dari segmen institusi pendidikan, pemerintahan, partai politik, dan korporasi.
+                                    {settings.about_description_1}
                                 </p>
                                 <p className="text-slate-500 text-base leading-relaxed mb-8">
-                                    Dengan fasilitas produksi modern dan tim yang berpengalaman, kami mampu mengerjakan pesanan dalam jumlah besar dengan standar kualitas yang konsisten. Setiap produk melewati proses quality control ketat sebelum sampai ke tangan pelanggan.
+                                    {settings.about_description_2}
                                 </p>
-
-                                <ul className="space-y-3 mb-8">
-                                    {[
-                                        'Berbadan hukum resmi (CV / PT) dan memiliki NPWP aktif',
-                                        'Kapasitas produksi hingga 5.000 pcs per bulan',
-                                        'Workshop seluas 500 m² dengan mesin jahit industri modern',
-                                        'Tim desainer berpengalaman siap membantu visualisasi produk',
-                                        'Melayani pengiriman ke seluruh Indonesia',
-                                    ].map((poin) => (
-                                        <li key={poin} className="flex items-start gap-3 text-slate-600 text-sm">
-                                            <IconCheckCircle />
-                                            <span>{poin}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <a
-                                    href={linkWA}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md transition-all duration-200"
-                                >
+                                <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md transition-all duration-200">
                                     Pelajari Lebih Lanjut
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                                    </svg>
                                 </a>
                             </div>
-
                         </div>
                     </div>
                 </section>
 
-                {/* ========================================
-                    LAYANAN
-                ======================================== */}
                 <section id="layanan" className="py-20 lg:py-28 bg-slate-50 border-y border-slate-200/60">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
                         <div className="text-center mb-14">
-                            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
-                                Layanan Kami
-                            </span>
-                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">
-                                Spesialisasi Produk
-                            </h2>
-                            <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">
-                                Empat lini produk unggulan yang kami kuasai dengan standar kualitas dan pengerjaan terbaik.
-                            </p>
+                            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">Layanan Kami</span>
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">Spesialisasi Produk</h2>
+                            <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">Empat lini produk unggulan yang kami kuasai dengan standar kualitas dan pengerjaan terbaik.</p>
                         </div>
-
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
                             {layanan.map((item, idx) => (
-                                <div
-                                    key={item.id}
-                                    id={item.id}
-                                    className="group relative bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                                >
-                                    <div className="absolute top-5 right-5 text-4xl font-black text-slate-200 select-none pointer-events-none">
-                                        {String(idx + 1).padStart(2, '0')}
-                                    </div>
-                                    <span className={`inline-block px-3 py-1 text-xs font-bold rounded-full mb-5 ${item.warnaBadge}`}>
-                                        {item.badge}
-                                    </span>
+                                <div key={item.id} id={item.id} className="group relative bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                    <div className="absolute top-5 right-5 text-4xl font-black text-slate-200 select-none pointer-events-none">{String(idx + 1).padStart(2, '0')}</div>
+                                    <span className={`inline-block px-3 py-1 text-xs font-bold rounded-full mb-5 ${item.warnaBadge}`}>{item.badge}</span>
                                     <div className="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-blue-600 mb-5 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
                                         {item.icon}
                                     </div>
@@ -684,31 +518,16 @@ export default function Welcome({ auth, portfolios }) {
                     </div>
                 </section>
 
-                {/* ========================================
-                    KEUNGGULAN
-                ======================================== */}
                 <section id="keunggulan" className="py-20 lg:py-28 bg-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
                         <div className="text-center mb-14">
-                            <span className="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
-                                Mengapa Memilih Kami
-                            </span>
-                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">
-                                Keunggulan Kami
-                            </h2>
-                            <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">
-                                Enam pilar utama yang menjadikan kami mitra konveksi terpercaya ribuan klien di seluruh Indonesia.
-                            </p>
+                            <span className="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">Mengapa Memilih Kami</span>
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">Keunggulan Kami</h2>
+                            <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">Enam pilar utama yang menjadikan kami mitra konveksi terpercaya ribuan klien di seluruh Indonesia.</p>
                         </div>
-
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
                             {fitur.map((item) => (
-                                <div
-                                    key={item.id}
-                                    id={item.id}
-                                    className="group text-center p-6 rounded-3xl border border-slate-200/80 hover:border-slate-300 hover:shadow-lg transition-all duration-300 cursor-default"
-                                >
+                                <div key={item.id} id={item.id} className="group text-center p-6 rounded-3xl border border-slate-200/80 hover:border-slate-300 hover:shadow-lg transition-all duration-300 cursor-default">
                                     <div className={`w-14 h-14 mx-auto ${item.bg} rounded-2xl flex items-center justify-center ${item.warna} mb-4 group-hover:scale-105 transition-transform duration-300`}>
                                         {item.icon}
                                     </div>
@@ -720,130 +539,65 @@ export default function Welcome({ auth, portfolios }) {
                     </div>
                 </section>
 
-                {/* ========================================
-                    PORTOFOLIO
-                ======================================== */}
                 <section id="portofolio" className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/60">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
                         <div className="text-center mb-8">
-                            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
-                                Hasil Karya Kami
-                            </span>
-                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">
-                                Portofolio Produksi
-                            </h2>
-                            <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">
-                                Beberapa contoh hasil produksi terbaik kami untuk berbagai klien dari seluruh Indonesia.
-                            </p>
+                            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">Hasil Karya Kami</span>
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">Portofolio Produksi</h2>
+                            <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">Beberapa contoh hasil produksi terbaik kami untuk berbagai klien dari seluruh Indonesia.</p>
                         </div>
-
-                        {/* Tombol Navigasi Kiri & Kanan (Hanya Muncul Jika Ada Data) */}
                         {portfolios.length > 0 && (
                             <div className="flex justify-end gap-3 mb-6">
-                                <button
-                                    onClick={scrollLeft}
-                                    className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 shadow-sm transition-all"
-                                    aria-label="Geser ke kiri"
-                                >
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-                                    </svg>
+                                <button onClick={scrollLeft} className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 shadow-sm transition-all" aria-label="Geser ke kiri">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
                                 </button>
-                                <button
-                                    onClick={scrollRight}
-                                    className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 shadow-sm transition-all"
-                                    aria-label="Geser ke kanan"
-                                >
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                                    </svg>
+                                <button onClick={scrollRight} className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 shadow-sm transition-all" aria-label="Geser ke kanan">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                                 </button>
                             </div>
                         )}
-
-                        {/* Area Scroll Horizontal */}
-                        <div 
-                            ref={scrollContainerRef}
-                            className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory scroll-smooth" 
-                            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                        >
+                        <div ref={scrollContainerRef} className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory scroll-smooth" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                             {portfolios.length === 0 ? (
                                 <div className="w-full text-center py-12 border-2 border-dashed border-slate-200 rounded-3xl">
                                     <p className="text-slate-500">Belum ada portofolio yang diunggah.</p>
                                 </div>
                             ) : (
                                 portfolios.map((item) => (
-                                    <div
-                                        key={item.id}
-                                        id={`porto-${item.id}`}
-                                        className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-xl transition-all duration-300 min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0 snap-center"
-                                    >
+                                    <div key={item.id} id={`porto-${item.id}`} className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-xl transition-all duration-300 min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0 snap-center">
                                         <div className="overflow-hidden bg-slate-100">
-                                            <img
-                                                src={item.gambar}
-                                                alt={item.judul}
-                                                className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500"
-                                                loading="lazy"
-                                            />
+                                            <img src={item.gambar} alt={item.judul} className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                                         </div>
                                         <div className="p-6">
-                                            <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full mb-2">
-                                                {item.kategori}
-                                            </span>
+                                            <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full mb-2">{item.kategori}</span>
                                             <h3 className="text-base font-bold text-slate-800 line-clamp-1">{item.judul}</h3>
                                         </div>
                                     </div>
                                 ))
                             )}
                         </div>
-
-                        {/* CTA Minta Katalog */}
                         <div className="text-center mt-4">
-                            <a
-                                href={linkWA}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold rounded-xl transition-all duration-200"
-                            >
-                                Minta Katalog Lengkap
-                                <IconWA />
+                            <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold rounded-xl transition-all duration-200">
+                                Minta Katalog Lengkap <IconWA />
                             </a>
                         </div>
                     </div>
                 </section>
 
-                {/* ========================================
-                    ALUR PEMESANAN
-                ======================================== */}
                 <section id="cara-pesan" className="py-20 lg:py-28 bg-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
                         <div className="text-center mb-16">
-                            <span className="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
-                                Cara Pesan
-                            </span>
-                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">
-                                Alur Pemesanan Mudah
-                            </h2>
-                            <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">
-                                Proses pemesanan yang transparan dan mudah dipahami, hanya dalam 4 langkah sederhana.
-                            </p>
+                            <span className="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">Cara Pesan</span>
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">Alur Pemesanan Mudah</h2>
+                            <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">Proses pemesanan yang transparan dan mudah dipahami, hanya dalam 4 langkah sederhana.</p>
                         </div>
-
                         <div className="relative">
                             <div className="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-0.5 bg-slate-200" aria-hidden="true" />
-
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                                 {alurPemesanan.map((item, idx) => (
                                     <div key={item.step} className="relative text-center">
                                         <div className="relative w-16 h-16 mx-auto mb-6">
-                                            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-md bg-blue-600">
-                                                {item.ikon}
-                                            </div>
-                                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-white border-2 border-blue-600 rounded-full flex items-center justify-center text-blue-700 text-xs font-black">
-                                                {idx + 1}
-                                            </div>
+                                            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-md bg-blue-600">{item.ikon}</div>
+                                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-white border-2 border-blue-600 rounded-full flex items-center justify-center text-blue-700 text-xs font-black">{idx + 1}</div>
                                         </div>
                                         <h3 className="text-base font-bold text-slate-800 mb-3">{item.judul}</h3>
                                         <p className="text-slate-500 text-sm leading-relaxed">{item.deskripsi}</p>
@@ -851,54 +605,27 @@ export default function Welcome({ auth, portfolios }) {
                                 ))}
                             </div>
                         </div>
-
                         <div className="text-center mt-14">
                             <p className="text-slate-500 mb-5">Siap memulai? Hubungi kami sekarang untuk langkah pertama.</p>
-                            <a
-                                href={linkWA}
-                                id="btn-cta-cara-pesan"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-2xl shadow-lg transition-all duration-200"
-                            >
-                                <IconWA />
-                                Mulai Konsultasi Sekarang
+                            <a href={linkWA} id="btn-cta-cara-pesan" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-2xl shadow-lg transition-all duration-200">
+                                <IconWA /> Mulai Konsultasi Sekarang
                             </a>
                         </div>
                     </div>
                 </section>
 
-                {/* ========================================
-                    TESTIMONI
-                ======================================== */}
                 <section id="testimoni" className="py-20 lg:py-28 bg-slate-900 border-t border-slate-800">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
                         <div className="text-center mb-14">
-                            <span className="inline-block px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
-                                Kata Klien Kami
-                            </span>
-                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
-                                Testimoni Pelanggan
-                            </h2>
-                            <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-                                Kepuasan pelanggan adalah prioritas utama kami. Berikut apa yang mereka katakan.
-                            </p>
+                            <span className="inline-block px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-widest rounded-full mb-4">Kata Klien Kami</span>
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">Testimoni Pelanggan</h2>
+                            <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">Kepuasan pelanggan adalah prioritas utama kami. Berikut apa yang mereka katakan.</p>
                         </div>
-
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
                             {testimoni.map((item) => (
-                                <div
-                                    key={item.id}
-                                    id={item.id}
-                                    className="bg-slate-800/60 border border-slate-700/60 rounded-3xl p-7 hover:bg-slate-800 transition-all duration-300"
-                                >
-                                    <div className="mb-5">
-                                        <IconQuote />
-                                    </div>
-                                    <p className="text-slate-300 text-sm leading-relaxed mb-6 italic">
-                                        "{item.pesan}"
-                                    </p>
+                                <div key={item.id} id={item.id} className="bg-slate-800/60 border border-slate-700/60 rounded-3xl p-7 hover:bg-slate-800 transition-all duration-300">
+                                    <div className="mb-5"><IconQuote /></div>
+                                    <p className="text-slate-300 text-sm leading-relaxed mb-6 italic">"{item.pesan}"</p>
                                     <div className="flex items-center gap-1 mb-4">
                                         {Array.from({ length: item.bintang }).map((_, i) => (
                                             <svg key={i} xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-amber-400" viewBox="0 0 20 20" fill="currentColor">
@@ -916,84 +643,45 @@ export default function Welcome({ auth, portfolios }) {
                     </div>
                 </section>
 
-                {/* ========================================
-                    FAQ
-                ======================================== */}
                 <section id="faq" className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/60">
                     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-
                         <div className="text-center mb-14">
-                            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
-                                FAQ
-                            </span>
-                            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
-                                Pertanyaan yang Sering Diajukan
-                            </h2>
-                            <p className="text-slate-500 text-lg leading-relaxed">
-                                Tidak menemukan jawaban yang Anda cari? Langsung hubungi kami via WhatsApp.
-                            </p>
+                            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4">FAQ</span>
+                            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">Pertanyaan yang Sering Diajukan</h2>
+                            <p className="text-slate-500 text-lg leading-relaxed">Tidak menemukan jawaban yang Anda cari? Langsung hubungi kami via WhatsApp.</p>
                         </div>
-
                         <div className="space-y-3">
                             {faqData.map((item) => (
                                 <FaqItem key={item.id} item={item} />
                             ))}
                         </div>
-
                         <div className="text-center mt-10">
-                            <a
-                                href={linkWA}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-green-500 hover:bg-green-400 text-white font-semibold rounded-xl shadow-md transition-all duration-200"
-                            >
-                                <IconWA />
-                                Tanya Langsung via WhatsApp
+                            <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-green-500 hover:bg-green-400 text-white font-semibold rounded-xl shadow-md transition-all duration-200">
+                                <IconWA /> Tanya Langsung via WhatsApp
                             </a>
                         </div>
                     </div>
                 </section>
 
-                {/* ========================================
-                    CTA BANNER
-                ======================================== */}
                 <section className="py-16 bg-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="bg-blue-600 rounded-3xl p-10 lg:p-14 text-center shadow-xl">
-                            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4">
-                                Siap Memulai Pesanan Anda?
-                            </h3>
-                            <p className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">
-                                Hubungi tim kami sekarang dan dapatkan penawaran harga terbaik untuk kebutuhan konveksi Anda.
-                            </p>
-                            <a
-                                href={linkWA}
-                                id="btn-cta-wa-bottom"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-2xl shadow-lg transition-all duration-200"
-                            >
-                                <IconWA />
-                                Konsultasi Gratis via WA
+                            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4">Siap Memulai Pesanan Anda?</h3>
+                            <p className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">Hubungi tim kami sekarang dan dapatkan penawaran harga terbaik untuk kebutuhan konveksi Anda.</p>
+                            <a href={linkWA} id="btn-cta-wa-bottom" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-2xl shadow-lg transition-all duration-200">
+                                <IconWA /> Konsultasi Gratis via WA
                             </a>
                         </div>
                     </div>
                 </section>
 
-                {/* ========================================
-                    FOOTER
-                ======================================== */}
                 <footer id="kontak" className="bg-slate-900 text-slate-400">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
-
-                            {/* Brand */}
                             <div className="md:col-span-1">
                                 <div className="flex items-center gap-3 mb-4">
                                     <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-md">
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 3H5.5L2 7l3 2 1-1.5V20h12V7.5L19 9l3-2-3.5-4H14s-.5 2-2.5 2S9 3 9 3Z" />
-                                        </svg>
+                                        <IconShirt className="w-6 h-6 text-white" />
                                     </div>
                                     <span className="text-white font-extrabold text-lg">KonveksiKini</span>
                                 </div>
@@ -1002,64 +690,44 @@ export default function Welcome({ auth, portfolios }) {
                                 </p>
                                 <p className="text-xs text-slate-500">Berdiri sejak 2018 · CV. KonveksiKini Indonesia</p>
                             </div>
-
-                            {/* Layanan */}
+                            
                             <div>
                                 <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-widest">Layanan</h4>
                                 <ul className="space-y-2 text-sm">
                                     {['Jas Almamater', 'Seragam PDH / PDL', 'Kaos Partai', 'Jaket / Wearpack', 'Seragam Perusahaan'].map((l) => (
                                         <li key={l}>
-                                            <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
-                                                {l}
-                                            </a>
+                                            <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">{l}</a>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
 
-                            {/* Navigasi */}
                             <div>
                                 <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-widest">Navigasi</h4>
                                 <ul className="space-y-2 text-sm">
                                     {navItems.map((item) => (
                                         <li key={item.label}>
-                                            <a href={item.href} className="hover:text-blue-400 transition-colors">
-                                                {item.label}
-                                            </a>
+                                            <a href={item.href} className="hover:text-blue-400 transition-colors">{item.label}</a>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
 
-                            {/* Kontak */}
                             <div>
                                 <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-widest">Hubungi Kami</h4>
                                 <ul className="space-y-3 text-sm mb-6">
                                     <li className="flex items-start gap-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 mt-0.5 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                                        </svg>
                                         <div>
-                                            <span>Jl. Pahlawan No. 123, Malang, Jawa Timur, 65119</span>
-                                            <a href="https://maps.app.goo.gl/" target="_blank" rel="noopener noreferrer" className="block text-blue-400 hover:text-blue-300 mt-1 text-xs underline">
-                                                Lihat di Google Maps
-                                            </a>
+                                            <span>{settings.contact_address}</span>
+                                            <a href={settings.contact_maps_link} target="_blank" rel="noopener noreferrer" className="block text-blue-400 hover:text-blue-300 mt-1 text-xs underline">Lihat di Google Maps</a>
                                         </div>
                                     </li>
                                     <li className="flex items-center gap-2">
                                         <span className="text-green-400 flex-shrink-0"><IconWA /></span>
-                                        <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
-                                            +62 812-3456-7890
-                                        </a>
+                                        <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">+{settings.contact_wa}</a>
                                     </li>
                                     <li className="flex items-center gap-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-                                        </svg>
-                                        <a href="mailto:info@konveksikini.id" className="hover:text-blue-400 transition-colors">
-                                            info@konveksikini.id
-                                        </a>
+                                        <a href={`mailto:${settings.contact_email}`} className="hover:text-blue-400 transition-colors">{settings.contact_email}</a>
                                     </li>
                                 </ul>
 
@@ -1071,30 +739,16 @@ export default function Welcome({ auth, portfolios }) {
                                 </div>
                             </div>
                         </div>
-
                         <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
                             <p>&#169; {new Date().getFullYear()} <Link className="hover:text-slate-300 transition-colors cursor-default" href={route('login')}>KonveksiKini</Link>. Seluruh hak cipta dilindungi undang-undang.</p>
-                            <p className="flex items-center gap-1">
-                                Dibuat dengan <span className="text-red-400">&#9829;</span> untuk mitra bisnis Indonesia
-                            </p>
+                            <p className="flex items-center gap-1">Dibuat dengan <span className="text-red-400">&#9829;</span> untuk mitra bisnis Indonesia</p>
                         </div>
                     </div>
                 </footer>
-
-                {/* ========================================
-                    FLOATING WHATSAPP BUTTON
-                ======================================== */}
-                <a
-                    href={linkWA}
-                    id="btn-wa-floating"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Hubungi kami via WhatsApp"
-                    className="fixed bottom-6 right-6 z-[999] w-14 h-14 bg-green-500 hover:bg-green-400 text-white rounded-full shadow-xl flex items-center justify-center transform hover:scale-105 transition-all duration-200"
-                >
+                
+                <a href={linkWA} id="btn-wa-floating" target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-[999] w-14 h-14 bg-green-500 hover:bg-green-400 text-white rounded-full shadow-xl flex items-center justify-center transform hover:scale-105 transition-all duration-200">
                     <IconWA size="lg" />
                 </a>
-
             </div>
         </>
     );
