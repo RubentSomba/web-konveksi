@@ -342,7 +342,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </nav>
 
-                <section id="beranda" className="relative pt-32 pb-24 lg:pt-32 lg:pb-36 border-b border-slate-800" style={{ backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('${settings.hero_bg || 'images/hero_beranda.jpg'}')`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'scroll' }}>
+                <section id="beranda" className="relative pt-32 pb-24 lg:pt-32 lg:pb-36 border-b border-slate-800" style={{ backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.65)), url('${settings.hero_bg || 'images/hero_beranda.jpg'}')`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'scroll' }}>
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
                             <div className="flex-1 text-center lg:text-left">
