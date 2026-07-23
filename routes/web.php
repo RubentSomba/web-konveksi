@@ -3,8 +3,10 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\TestimonialController;
 use App\Models\Portfolio;
 use App\Models\Setting;
+use App\Models\Testimonial;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -12,10 +14,11 @@ use Inertia\Inertia;
 // Route Halaman Utama (Public)
 Route::get('/', function () {
     return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'portfolios' => Portfolio::latest()->get(),
-        'settings' => Setting::pluck('value', 'key')->toArray(), 
+        'canLogin'     => Route::has('login'),
+        'canRegister'  => Route::has('register'),
+        'portfolios'   => Portfolio::latest()->get(),
+        'settings'     => Setting::pluck('value', 'key')->toArray(),
+        'testimonials' => Testimonial::orderBy('urutan')->orderBy('id')->get(),
     ]);
 });
 
@@ -34,6 +37,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Pengaturan Web (Setting)
     Route::get('/admin/settings', [SettingController::class, 'index'])->name('admin.settings.index');
     Route::post('/admin/settings', [SettingController::class, 'update'])->name('admin.settings.update');
+
+    // Testimoni
+    Route::get('/admin/testimonials', [TestimonialController::class, 'index'])->name('admin.testimonials.index');
+    Route::post('/admin/testimonials', [TestimonialController::class, 'store'])->name('admin.testimonials.store');
+    Route::put('/admin/testimonials/{testimonial}', [TestimonialController::class, 'update'])->name('admin.testimonials.update');
+    Route::delete('/admin/testimonials/{testimonial}', [TestimonialController::class, 'destroy'])->name('admin.testimonials.destroy');
 });
 
 // Route Profile User

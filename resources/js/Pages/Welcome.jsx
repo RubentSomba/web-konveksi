@@ -222,29 +222,6 @@ const alurPemesanan = [
     },
 ];
 
-const testimoni = [
-    {
-        id: 'testimoni-1',
-        nama: 'Dr. Ahmad Fauzi, M.Si.',
-        instansi: 'Universitas Nusantara Jaya',
-        pesan: 'Jas almamater yang diproduksi sangat memuaskan. Kualitas bahan premium, jahitan rapi, dan yang terpenting pengiriman tepat waktu sebelum wisuda. Sangat direkomendasikan!',
-        bintang: 5,
-    },
-    {
-        id: 'testimoni-2',
-        nama: 'Ibu Ratna Dewi',
-        instansi: 'Sekretaris Dinas Komunikasi Kota Bandung',
-        pesan: 'Seragam PDH untuk seluruh pegawai dinas kami dikerjakan dengan sangat profesional. Harga bersaing, kualitas tidak mengecewakan. Kami sudah 3 kali memesan dan selalu puas.',
-        bintang: 5,
-    },
-    {
-        id: 'testimoni-3',
-        nama: 'Bpk. Hendra Kusuma',
-        instansi: 'Bendahara DPC Partai Rakyat Maju',
-        pesan: 'Kaos partai kami untuk kampanye pilkada kemarin selesai super cepat, padahal jumlahnya ribuan pcs. Sablon tidak pecah dan warna tetap cerah. Terima kasih KonveksiKini!',
-        bintang: 5,
-    },
-];
 
 const faqData = [
     {
@@ -297,7 +274,7 @@ function FaqItem({ item }) {
 // ============================================================
 // KOMPONEN UTAMA
 // ============================================================
-export default function Welcome({ auth, portfolios, settings }) {
+export default function Welcome({ auth, portfolios, settings, testimonials }) {
     const nomorWA = settings.contact_wa || '6281234567890';
     const pesanWA = encodeURIComponent('Halo, saya ingin konsultasi mengenai jasa konveksi Anda. Mohon informasinya.');
     const linkWA = `https://wa.me/${nomorWA}?text=${pesanWA}`;
@@ -622,8 +599,8 @@ export default function Welcome({ auth, portfolios, settings }) {
                             <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">Kepuasan pelanggan adalah prioritas utama kami. Berikut apa yang mereka katakan.</p>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-                            {testimoni.map((item) => (
-                                <div key={item.id} id={item.id} className="bg-slate-800/60 border border-slate-700/60 rounded-3xl p-7 hover:bg-slate-800 transition-all duration-300">
+                            {(testimonials && testimonials.length > 0) ? testimonials.map((item) => (
+                                <div key={item.id} id={`testimoni-${item.id}`} className="bg-slate-800/60 border border-slate-700/60 rounded-3xl p-7 hover:bg-slate-800 transition-all duration-300">
                                     <div className="mb-5"><IconQuote /></div>
                                     <p className="text-slate-300 text-sm leading-relaxed mb-6 italic">"{item.pesan}"</p>
                                     <div className="flex items-center gap-1 mb-4">
@@ -638,7 +615,11 @@ export default function Welcome({ auth, portfolios, settings }) {
                                         <p className="text-blue-400 text-xs mt-0.5">{item.instansi}</p>
                                     </div>
                                 </div>
-                            ))}
+                            )) : (
+                                <div className="md:col-span-3 text-center py-10">
+                                    <p className="text-slate-500">Belum ada testimoni yang diterbitkan.</p>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </section>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class SettingController extends Controller
@@ -20,13 +21,20 @@ class SettingController extends Controller
     public function update(Request $request)
     {
         $data = $request->except(['_token', '_method']);
-        
-        // 1. Cek apakah ada upload gambar background baru
+
+        // 1. Jika ada upload gambar background baru, hapus file lama terlebih dahulu
         if ($request->hasFile('hero_bg')) {
+            $oldSetting = Setting::where('key', 'hero_bg')->first();
+            if ($oldSetting && $oldSetting->value) {
+                $oldPath = str_replace('/storage/', '', $oldSetting->value);
+                if (Storage::disk('public')->exists($oldPath)) {
+                    Storage::disk('public')->delete($oldPath);
+                }
+            }
             $path = $request->file('hero_bg')->store('settings', 'public');
             $data['hero_bg'] = '/storage/' . $path;
         } else {
-            // Jika tidak ada gambar baru, jangan hapus gambar lama
+            // Jika tidak ada gambar baru, jangan sentuh nilai hero_bg yang sudah ada
             unset($data['hero_bg']);
         }
 
