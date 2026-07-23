@@ -25,6 +25,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/admin/portfolios', [PortfolioController::class, 'index'])->name('admin.portfolios.index');
     Route::post('/admin/portfolios', [PortfolioController::class, 'store'])->name('admin.portfolios.store');
+    Route::post('/admin/portfolios/{portfolio}', [PortfolioController::class, 'update'])->name('admin.portfolios.update');
     Route::delete('/admin/portfolios/{portfolio}', [PortfolioController::class, 'destroy'])->name('admin.portfolios.destroy');
 });
 

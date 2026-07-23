@@ -27,7 +27,6 @@ export default function AuthenticatedLayout({ user, header, children }) {
                 </svg>
             )
         },
-        // Menu-menu di bawah ini disiapkan untuk tahap selanjutnya (sementara link ke #)
         {
             name: 'Kelola Testimoni',
             href: '#',
@@ -116,10 +115,10 @@ export default function AuthenticatedLayout({ user, header, children }) {
             {/* ======================================= */}
             {/* KONTEN UTAMA (KANAN) */}
             {/* ======================================= */}
-            <div className="flex-1 flex flex-col min-w-0">
+            <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
                 
                 {/* Topbar / Header */}
-                <header className="h-20 bg-white shadow-sm border-b border-slate-200 flex items-center justify-between px-6 lg:px-8 z-10">
+                <header className="h-20 bg-white shadow-sm border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 lg:px-8 shrink-0">
                     
                     {/* Mobile Hamburger Button */}
                     <button
@@ -127,7 +126,8 @@ export default function AuthenticatedLayout({ user, header, children }) {
                         className="md:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 focus:outline-none"
                     >
                         <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                            <path className={!showingNavigationDropdown ? 'inline-flex' : 'hidden'} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                            <path className={showingNavigationDropdown ? 'inline-flex' : 'hidden'} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
 
@@ -136,8 +136,8 @@ export default function AuthenticatedLayout({ user, header, children }) {
                         {header}
                     </div>
 
-                    {/* Profile Dropdown Area (Simple) */}
-                    <div className="flex items-center gap-4">
+                    {/* Profile Dropdown Area */}
+                    <div className="flex items-center gap-4 ml-auto">
                         <div className="flex flex-col text-right hidden sm:flex">
                             <span className="text-sm font-bold text-slate-800">{user.name}</span>
                             <span className="text-xs font-medium text-emerald-500">Administrator</span>
@@ -149,6 +149,40 @@ export default function AuthenticatedLayout({ user, header, children }) {
                         </div>
                     </div>
                 </header>
+
+                {/* Mobile Navigation Dropdown */}
+                <div className={`md:hidden w-full bg-slate-900 shadow-inner ${showingNavigationDropdown ? 'block' : 'hidden'}`}>
+                    <div className="py-2 px-4 space-y-1 border-b border-slate-800 pb-4">
+                        {sidebarMenus.map((menu) => (
+                            <Link
+                                key={menu.name}
+                                href={menu.href}
+                                onClick={() => setShowingNavigationDropdown(false)}
+                                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium ${
+                                    menu.active 
+                                    ? 'bg-blue-600 text-white' 
+                                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                                }`}
+                            >
+                                {menu.icon}
+                                {menu.name}
+                            </Link>
+                        ))}
+                        <div className="pt-2 mt-2 border-t border-slate-800">
+                            <Link
+                                href={route('logout')}
+                                method="post"
+                                as="button"
+                                className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-sm font-medium text-rose-400 hover:bg-rose-500/10 hover:text-rose-300"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                </svg>
+                                Logout
+                            </Link>
+                        </div>
+                    </div>
+                </div>
 
                 {/* Main Content Area */}
                 <main className="flex-1 overflow-y-auto">
