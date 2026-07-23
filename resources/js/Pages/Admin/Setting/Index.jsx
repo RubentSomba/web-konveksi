@@ -15,6 +15,9 @@ export default function Index({ auth, settings }) {
         contact_email: settings.contact_email || '',
         contact_address: settings.contact_address || '',
         contact_maps_link: settings.contact_maps_link || '',
+        hours_weekday: settings.hours_weekday || '08:00 - 17:00',
+        hours_saturday: settings.hours_saturday || '08:00 - 14:00',
+        hours_sunday: settings.hours_sunday || 'Tutup',
     });
 
     const [previewBg, setPreviewBg] = useState(settings.hero_bg || '/images/hero_beranda.jpg');
@@ -122,6 +125,48 @@ export default function Index({ auth, settings }) {
                                     <label className="block text-sm font-semibold text-slate-700 mb-1">Tautan Google Maps</label>
                                     <input type="text" value={data.contact_maps_link} onChange={(e) => setData('contact_maps_link', e.target.value)} className="w-full rounded-xl border-slate-300 focus:border-blue-500 text-sm" />
                                 </div>
+                            </div>
+                        </div>
+
+                        {/* Section: Jam Operasional */}
+                        <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
+                            <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2 border-b pb-4">
+                                Jam Operasional
+                            </h3>
+                            <div className="space-y-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-semibold text-slate-700 mb-1">Senin – Jumat</label>
+                                        <input
+                                            type="text"
+                                            value={data.hours_weekday}
+                                            onChange={(e) => setData('hours_weekday', e.target.value)}
+                                            placeholder="cth: 08:00 - 17:00"
+                                            className="w-full rounded-xl border-slate-300 focus:border-blue-500 text-sm"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-semibold text-slate-700 mb-1">Sabtu</label>
+                                        <input
+                                            type="text"
+                                            value={data.hours_saturday}
+                                            onChange={(e) => setData('hours_saturday', e.target.value)}
+                                            placeholder="cth: 08:00 - 14:00"
+                                            className="w-full rounded-xl border-slate-300 focus:border-blue-500 text-sm"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-semibold text-slate-700 mb-1">Minggu</label>
+                                        <input
+                                            type="text"
+                                            value={data.hours_sunday}
+                                            onChange={(e) => setData('hours_sunday', e.target.value)}
+                                            placeholder="cth: Tutup"
+                                            className="w-full rounded-xl border-slate-300 focus:border-blue-500 text-sm"
+                                        />
+                                    </div>
+                                </div>
+                                <p className="text-xs text-slate-400">Teks ini akan tampil di Footer halaman utama. Isi sesuai kebutuhan (cth: 08:00 - 17:00 WIB atau Tutup).</p>
                             </div>
                         </div>
 

@@ -5,7 +5,6 @@ export default function AuthenticatedLayout({ user, header, children }) {
     const [showingNavigationDropdown, setShowingNavigationDropdown] = useState(false);
     const { url } = usePage();
 
-    // Daftar Menu Sidebar
     const sidebarMenus = [
         {
             name: 'Dashboard',
@@ -61,33 +60,40 @@ export default function AuthenticatedLayout({ user, header, children }) {
     ];
 
     return (
-        <div className="min-h-screen bg-slate-50 flex">
-            
+        <div className="min-h-screen bg-slate-100 flex">
+
             {/* ======================================= */}
-            {/* SIDEBAR (KIRI) */}
+            {/* SIDEBAR */}
             {/* ======================================= */}
-            <aside className="w-64 bg-slate-900 shadow-xl hidden md:flex flex-col">
-                <div className="h-20 flex items-center justify-center border-b border-slate-800">
-                    <Link href="/" className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+            <aside className="w-64 bg-slate-900 border-r border-slate-800 hidden md:flex flex-col flex-shrink-0">
+
+                {/* Brand */}
+                <div className="h-16 flex items-center px-5 border-b border-slate-800">
+                    <Link href="/" className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 3H5.5L2 7l3 2 1-1.5V20h12V7.5L19 9l3-2-3.5-4H14s-.5 2-2.5 2S9 3 9 3Z" />
                             </svg>
                         </div>
-                        <span className="text-white font-bold text-lg tracking-wide">KonveksiKini</span>
+                        <div className="leading-tight">
+                            <span className="block text-sm font-extrabold text-white tracking-tight">KonveksiKini</span>
+                            <span className="block text-xs text-slate-500 -mt-0.5">Admin Panel</span>
+                        </div>
                     </Link>
                 </div>
 
-                <div className="flex-1 overflow-y-auto py-6">
-                    <div className="px-4 space-y-2">
+                {/* Menu */}
+                <div className="flex-1 overflow-y-auto py-4 px-3">
+                    <p className="text-xs font-bold text-slate-600 uppercase tracking-widest px-3 mb-3">Menu</p>
+                    <div className="space-y-1">
                         {sidebarMenus.map((menu) => (
                             <Link
                                 key={menu.name}
                                 href={menu.href}
-                                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                                    menu.active 
-                                    ? 'bg-blue-600 text-white shadow-md' 
-                                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150 ${
+                                    menu.active
+                                        ? 'bg-blue-600 text-white shadow-sm'
+                                        : 'text-slate-300 hover:text-white hover:bg-slate-800'
                                 }`}
                             >
                                 {menu.icon}
@@ -97,12 +103,13 @@ export default function AuthenticatedLayout({ user, header, children }) {
                     </div>
                 </div>
 
-                <div className="p-4 border-t border-slate-800">
+                {/* Logout */}
+                <div className="p-3 border-t border-slate-800">
                     <Link
                         href={route('logout')}
                         method="post"
                         as="button"
-                        className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-sm font-medium text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors"
+                        className="flex items-center gap-3 px-3 py-2.5 w-full rounded-xl text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-rose-400 transition-colors duration-150"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -113,37 +120,37 @@ export default function AuthenticatedLayout({ user, header, children }) {
             </aside>
 
             {/* ======================================= */}
-            {/* KONTEN UTAMA (KANAN) */}
+            {/* AREA KONTEN UTAMA */}
             {/* ======================================= */}
             <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-                
-                {/* Topbar / Header */}
-                <header className="h-20 bg-white shadow-sm border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 lg:px-8 shrink-0">
-                    
-                    {/* Mobile Hamburger Button */}
+
+                {/* Topbar */}
+                <header className="h-16 bg-white shadow-sm border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 shrink-0">
+
+                    {/* Mobile Hamburger */}
                     <button
                         onClick={() => setShowingNavigationDropdown(!showingNavigationDropdown)}
-                        className="md:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 focus:outline-none"
+                        className="md:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 focus:outline-none transition-colors"
                     >
-                        <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                        <svg className="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                             <path className={!showingNavigationDropdown ? 'inline-flex' : 'hidden'} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
                             <path className={showingNavigationDropdown ? 'inline-flex' : 'hidden'} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
 
-                    {/* Judul Halaman */}
+                    {/* Page Title */}
                     <div className="hidden sm:block">
                         {header}
                     </div>
 
-                    {/* Profile Dropdown Area */}
-                    <div className="flex items-center gap-4 ml-auto">
-                        <div className="flex flex-col text-right hidden sm:flex">
+                    {/* User Info */}
+                    <div className="flex items-center gap-3 ml-auto">
+                        <div className="hidden sm:flex flex-col text-right">
                             <span className="text-sm font-bold text-slate-800">{user.name}</span>
                             <span className="text-xs font-medium text-emerald-500">Administrator</span>
                         </div>
-                        <div className="w-10 h-10 rounded-full bg-slate-200 border-2 border-white shadow-sm flex items-center justify-center overflow-hidden">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                         </div>
@@ -151,29 +158,29 @@ export default function AuthenticatedLayout({ user, header, children }) {
                 </header>
 
                 {/* Mobile Navigation Dropdown */}
-                <div className={`md:hidden w-full bg-slate-900 shadow-inner ${showingNavigationDropdown ? 'block' : 'hidden'}`}>
-                    <div className="py-2 px-4 space-y-1 border-b border-slate-800 pb-4">
+                <div className={`md:hidden w-full bg-white border-b border-slate-200 shadow-sm ${showingNavigationDropdown ? 'block' : 'hidden'}`}>
+                    <div className="py-3 px-4 space-y-1">
                         {sidebarMenus.map((menu) => (
                             <Link
                                 key={menu.name}
                                 href={menu.href}
                                 onClick={() => setShowingNavigationDropdown(false)}
-                                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium ${
-                                    menu.active 
-                                    ? 'bg-blue-600 text-white' 
-                                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                                    menu.active
+                                        ? 'bg-blue-600 text-white'
+                                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                                 }`}
                             >
                                 {menu.icon}
                                 {menu.name}
                             </Link>
                         ))}
-                        <div className="pt-2 mt-2 border-t border-slate-800">
+                        <div className="pt-2 mt-2 border-t border-slate-200">
                             <Link
                                 href={route('logout')}
                                 method="post"
                                 as="button"
-                                className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-sm font-medium text-rose-400 hover:bg-rose-500/10 hover:text-rose-300"
+                                className="flex items-center gap-3 px-3 py-2.5 w-full rounded-xl text-sm font-medium text-rose-500 hover:bg-rose-50"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -184,7 +191,7 @@ export default function AuthenticatedLayout({ user, header, children }) {
                     </div>
                 </div>
 
-                {/* Main Content Area */}
+                {/* Main Content */}
                 <main className="flex-1 overflow-y-auto">
                     {children}
                 </main>
