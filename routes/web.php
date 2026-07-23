@@ -4,9 +4,11 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\TestimonialController;
+use App\Http\Controllers\FaqController;
 use App\Models\Portfolio;
 use App\Models\Setting;
 use App\Models\Testimonial;
+use App\Models\Faq;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -19,13 +21,20 @@ Route::get('/', function () {
         'portfolios'   => Portfolio::latest()->get(),
         'settings'     => Setting::pluck('value', 'key')->toArray(),
         'testimonials' => Testimonial::orderBy('urutan')->orderBy('id')->get(),
+        'faqs'         => Faq::orderBy('urutan')->orderBy('id')->get(),
     ]);
 });
 
 // Route Admin Panel
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard');
+        return Inertia::render('Dashboard', [
+            'stats' => [
+                'portfolio'   => Portfolio::count(),
+                'testimonial' => Testimonial::count(),
+                'faq'         => Faq::count(),
+            ],
+        ]);
     })->name('dashboard');
 
     // Portofolio
@@ -43,6 +52,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/admin/testimonials', [TestimonialController::class, 'store'])->name('admin.testimonials.store');
     Route::put('/admin/testimonials/{testimonial}', [TestimonialController::class, 'update'])->name('admin.testimonials.update');
     Route::delete('/admin/testimonials/{testimonial}', [TestimonialController::class, 'destroy'])->name('admin.testimonials.destroy');
+
+    // FAQ
+    Route::get('/admin/faqs', [FaqController::class, 'index'])->name('admin.faqs.index');
+    Route::post('/admin/faqs', [FaqController::class, 'store'])->name('admin.faqs.store');
+    Route::put('/admin/faqs/{faq}', [FaqController::class, 'update'])->name('admin.faqs.update');
+    Route::delete('/admin/faqs/{faq}', [FaqController::class, 'destroy'])->name('admin.faqs.destroy');
 });
 
 // Route Profile User

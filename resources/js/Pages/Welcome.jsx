@@ -223,38 +223,10 @@ const alurPemesanan = [
 ];
 
 
-const faqData = [
-    {
-        id: 'faq-1',
-        pertanyaan: 'Berapa minimal order (MOQ) untuk setiap produk?',
-        jawaban: 'Minimal order kami adalah 50 pcs per desain untuk kaos dan seragam, serta 25 pcs untuk jas almamater dan jaket. Semakin banyak jumlah pesanan, semakin murah harga per pcsnya.',
-    },
-    {
-        id: 'faq-2',
-        pertanyaan: 'Apakah bisa menggunakan desain/logo custom milik kami sendiri?',
-        jawaban: 'Tentu saja! Kami menerima desain custom dari pelanggan. Anda bisa mengirimkan file desain dalam format AI, CDR, atau PNG resolusi tinggi via WhatsApp. Tim desainer kami juga siap membantu proses desain jika diperlukan.',
-    },
-    {
-        id: 'faq-3',
-        pertanyaan: 'Berapa lama waktu pengerjaan (produksi)?',
-        jawaban: 'Estimasi waktu pengerjaan normal adalah 14–21 hari kerja setelah DP diterima dan desain disetujui. Untuk kebutuhan mendesak, kami menyediakan layanan produksi ekspres (biaya tambahan berlaku). Hubungi kami untuk info lebih lanjut.',
-    },
-    {
-        id: 'faq-4',
-        pertanyaan: 'Apakah ada garansi jika produk tidak sesuai?',
-        jawaban: 'Ya, kami memberikan garansi penuh. Jika terdapat cacat produksi atau ketidaksesuaian dengan spesifikasi yang telah disepakati, kami akan memperbaiki atau mengganti produk tanpa biaya tambahan.',
-    },
-    {
-        id: 'faq-5',
-        pertanyaan: 'Apakah pengiriman tersedia ke seluruh Indonesia?',
-        jawaban: 'Ya, kami melayani pengiriman ke seluruh wilayah Indonesia melalui jasa ekspedisi terpercaya. Untuk area Jatim, tersedia layanan free ongkir dengan minimum order tertentu.',
-    },
-];
-
 function FaqItem({ item }) {
     const [open, setOpen] = useState(false);
     return (
-        <div id={item.id} className="border border-slate-200 rounded-2xl overflow-hidden">
+        <div id={`faq-${item.id}`} className="border border-slate-200 rounded-2xl overflow-hidden">
             <button
                 onClick={() => setOpen(!open)}
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-white hover:bg-slate-50 transition-colors duration-200"
@@ -274,7 +246,7 @@ function FaqItem({ item }) {
 // ============================================================
 // KOMPONEN UTAMA
 // ============================================================
-export default function Welcome({ auth, portfolios, settings, testimonials }) {
+export default function Welcome({ auth, portfolios, settings, testimonials, faqs }) {
     const nomorWA = settings.contact_wa || '6281234567890';
     const pesanWA = encodeURIComponent('Halo, saya ingin konsultasi mengenai jasa konveksi Anda. Mohon informasinya.');
     const linkWA = `https://wa.me/${nomorWA}?text=${pesanWA}`;
@@ -632,9 +604,13 @@ export default function Welcome({ auth, portfolios, settings, testimonials }) {
                             <p className="text-slate-500 text-lg leading-relaxed">Tidak menemukan jawaban yang Anda cari? Langsung hubungi kami via WhatsApp.</p>
                         </div>
                         <div className="space-y-3">
-                            {faqData.map((item) => (
+                            {(faqs && faqs.length > 0) ? faqs.map((item) => (
                                 <FaqItem key={item.id} item={item} />
-                            ))}
+                            )) : (
+                                <div className="text-center py-10 border-2 border-dashed border-slate-200 rounded-2xl">
+                                    <p className="text-slate-400 text-sm">Belum ada FAQ yang diterbitkan.</p>
+                                </div>
+                            )}
                         </div>
                         <div className="text-center mt-10">
                             <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-green-500 hover:bg-green-400 text-white font-semibold rounded-xl shadow-md transition-all duration-200">
