@@ -1,9 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 
 export default function AuthenticatedLayout({ user, header, children }) {
     const [showingNavigationDropdown, setShowingNavigationDropdown] = useState(false);
-    const { url } = usePage();
+    const { url, props } = usePage();
+    const flash = props.flash || {};
+    const [showToast, setShowToast] = useState(false);
+
+    useEffect(() => {
+        if (flash?.success || flash?.error) {
+            setShowToast(true);
+            const timer = setTimeout(() => {
+                setShowToast(false);
+            }, 3000);
+            return () => clearTimeout(timer);
+        }
+    }, [flash?.success, flash?.error]);
 
     const sidebarMenus = [
         {
@@ -193,6 +205,44 @@ export default function AuthenticatedLayout({ user, header, children }) {
                 </main>
 
             </div>
+
+            {/* Global Toast Notification */}
+            {showToast && (flash?.success || flash?.error) && (
+                <div className="fixed bottom-5 right-5 z-50 transition-all duration-300 transform">
+                    <div className="bg-blue-600 border border-blue-500 text-white shadow-2xl rounded-2xl p-4 flex items-center gap-3.5 max-w-md">
+                        {flash?.success ? (
+                            <div className="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                                </svg>
+                            </div>
+                        ) : (
+                            <div className="w-9 h-9 rounded-xl bg-rose-500/30 text-white flex items-center justify-center flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </div>
+                        )}
+                        <div className="flex-1 pr-2">
+                            <h4 className="text-xs font-bold uppercase tracking-wider text-blue-200">
+                                {flash?.success ? 'Berhasil' : 'Peringatan'}
+                            </h4>
+                            <p className="text-sm font-semibold text-white leading-snug">
+                                {flash?.success || flash?.error}
+                            </p>
+                        </div>
+                        <button
+                            onClick={() => setShowToast(false)}
+                            className="text-blue-200 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+                            aria-label="Tutup notifikasi"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
