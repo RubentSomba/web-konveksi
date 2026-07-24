@@ -281,9 +281,6 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                             </ul>
 
                             <div className="flex items-center gap-2 flex-shrink-0">
-                                <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-green-500 hover:bg-green-600 rounded-xl transition-colors duration-150">
-                                    <IconWA /> WhatsApp
-                                </a>
                                 {auth?.user ? (
                                     <Link href={route('dashboard')} className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors duration-150">
                                         Dashboard
@@ -309,11 +306,6 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                                         </a>
                                     </li>
                                 ))}
-                                <li className="pt-3 mt-1 border-t border-slate-800">
-                                    <a href={linkWA} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-green-500 hover:bg-green-600 rounded-xl transition-all duration-200 w-full">
-                                        <IconWA /> Hubungi via WhatsApp
-                                    </a>
-                                </li>
                             </ul>
                         </div>
                     </div>
@@ -351,7 +343,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
 
                             {/* Card Kanan — Dark Glass */}
                             <div className="flex-shrink-0 w-full max-w-sm lg:max-w-md">
-                                <div className="relative bg-slate-900/40 backdrop-blur-md border border-white/20 rounded-3xl p-8">
+                                <div className="relative bg-slate-900/20 backdrop-blur-sm border border-white/20 rounded-3xl p-8">
                                     <div className="absolute -top-3 right-5 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md">Garansi Kualitas</div>
                                     <div className="absolute -bottom-3 left-5 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md">Free Ongkir Jatim</div>
                                     <div className="flex items-center gap-4 mb-6 pb-6 border-b border-white/10">
@@ -385,49 +377,113 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
+
+
                 {/* ============================================================ */}
-                {/* SECTION 2 — TENTANG KAMI (BG-WHITE) */}
+                {/* SECTION 2 — TENTANG KAMI (BENTO GRID) */}
                 {/* ============================================================ */}
                 <section id="tentang-kami" className="py-20 lg:py-28 bg-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                        <div className="text-center max-w-2xl mx-auto mb-14">
+                            <span className="inline-block px-3 py-1 bg-blue-600 text-white text-xs font-bold uppercase tracking-widest rounded-lg mb-4">
+                                Tentang Kami
+                            </span>
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+                                Profil Manufaktur & Kredibilitas
+                            </h2>
+                        </div>
 
-                            {/* Stats Card */}
-                            <div className="flex-shrink-0 w-full max-w-md">
-                                <div className="grid grid-cols-2 gap-4">
-                                    {[
-                                        { nilai: '2018', label: 'Tahun Berdiri', warna: 'text-blue-600', bg: 'bg-blue-50' },
-                                        { nilai: '500+', label: 'Klien Aktif', warna: 'text-emerald-600', bg: 'bg-emerald-50' },
-                                        { nilai: '50K+', label: 'Pcs / Tahun', warna: 'text-violet-600', bg: 'bg-violet-50' },
-                                        { nilai: 'CV.', label: 'Badan Hukum', warna: 'text-amber-600', bg: 'bg-amber-50' },
-                                    ].map((s) => (
-                                        <div key={s.label} className={`${s.bg} rounded-2xl p-6 text-center border border-slate-200`}>
-                                            <div className={`text-3xl font-extrabold mb-1 ${s.warna} tracking-tight`}>{s.nilai}</div>
-                                            <div className="text-slate-500 text-xs font-semibold uppercase tracking-wide">{s.label}</div>
-                                        </div>
-                                    ))}
+                        {/* Bento Grid Container */}
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                            {/* Card 1: Penjelasan Utama (Span 2) */}
+                            <div className="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-10 flex flex-col justify-between hover:border-slate-300 transition-all duration-300">
+                                <div>
+                                    <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-2">
+                                        Tentang KonveksiKini
+                                    </span>
+                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4 leading-tight tracking-tight">
+                                        {settings.about_title}
+                                    </h3>
+                                    <p className="text-slate-600 text-base leading-relaxed mb-4">
+                                        {settings.about_description_1}
+                                    </p>
+                                    <p className="text-slate-500 text-sm leading-relaxed">
+                                        {settings.about_description_2}
+                                    </p>
+                                </div>
+                                <div className="mt-8 pt-6 border-t border-slate-200/80 flex items-center justify-between">
+                                    <span className="text-xs font-semibold text-slate-400">Pabrik Konveksi Terintegrasi</span>
+                                    <a
+                                        href="#layanan"
+                                        className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors"
+                                    >
+                                        Pelajari Lebih Lanjut
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                        </svg>
+                                    </a>
                                 </div>
                             </div>
 
-                            {/* Teks */}
-                            <div className="flex-1">
-                                <span className="inline-block px-3 py-1 bg-blue-600 text-white text-xs font-bold uppercase tracking-widest rounded-lg mb-4">
-                                    Tentang Kami
-                                </span>
-                                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-5 leading-tight tracking-tight">
-                                    {settings.about_title}
-                                </h2>
-                                <p className="text-slate-500 text-base leading-relaxed mb-4">
-                                    {settings.about_description_1}
-                                </p>
-                                <p className="text-slate-500 text-base leading-relaxed mb-8">
-                                    {settings.about_description_2}
-                                </p>
-                                <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors duration-200">
-                                    Pelajari Lebih Lanjut
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
-                                </a>
+                            {/* Card 2: Pengalaman & Legalitas (Span 1) */}
+                            <div className="lg:col-span-1 bg-blue-600 text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-lg shadow-blue-600/20">
+                                <div>
+                                    <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
+                                        <IconShirt className="w-6 h-6 text-white" />
+                                    </div>
+                                    <div className="text-5xl font-black tracking-tight mb-2">2018</div>
+                                    <div className="text-blue-100 font-semibold text-sm mb-6">
+                                        Tahun Berdiri & Pengalaman Berkelanjutan
+                                    </div>
+                                </div>
+                                <div className="pt-6 border-t border-blue-500/60">
+                                    <span className="text-xs uppercase font-bold text-blue-200 tracking-wider block mb-1">
+                                        Legalitas Perusahaan
+                                    </span>
+                                    <span className="text-base font-bold text-white block">
+                                        CV. KonveksiKini Indonesia
+                                    </span>
+                                </div>
                             </div>
+
+                            {/* Card 3: Stat Klien (Span 1) */}
+                            <div className="lg:col-span-1 bg-slate-50 border border-slate-200 rounded-3xl p-8 hover:border-slate-300 transition-all duration-300 flex flex-col justify-between">
+                                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div className="text-4xl font-extrabold text-slate-900 tracking-tight mb-1">500+</div>
+                                    <div className="text-slate-500 font-medium text-sm">Klien Aktif Seluruh Indonesia</div>
+                                </div>
+                            </div>
+
+                            {/* Card 4: Stat Kapasitas (Span 1) */}
+                            <div className="lg:col-span-1 bg-slate-50 border border-slate-200 rounded-3xl p-8 hover:border-slate-300 transition-all duration-300 flex flex-col justify-between">
+                                <div className="w-12 h-12 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center mb-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div className="text-4xl font-extrabold text-slate-900 tracking-tight mb-1">50.000+</div>
+                                    <div className="text-slate-500 font-medium text-sm">Pcs Diproduksi per Tahun</div>
+                                </div>
+                            </div>
+
+                            {/* Card 5: Garansi Kualitas (Span 1) */}
+                            <div className="lg:col-span-1 bg-emerald-50/60 border border-emerald-200/80 rounded-3xl p-8 hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between">
+                                <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-6 shadow-sm">
+                                    <IconShield className="w-6 h-6 text-white" />
+                                </div>
+                                <div>
+                                    <div className="text-3xl font-extrabold text-slate-900 tracking-tight mb-1">100% Garansi</div>
+                                    <div className="text-slate-600 font-medium text-sm">Jaminan Kualitas Produk & QC Strict</div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </section>
@@ -473,7 +529,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                             {fitur.map((item) => (
                                 <div key={item.id} id={item.id} className="group text-center p-6 bg-slate-800 rounded-2xl border border-slate-700 hover:border-blue-500 hover:bg-slate-750 transition-all duration-300 cursor-default">
-                                    <div className={`w-14 h-14 mx-auto ${item.bg} rounded-2xl flex items-center justify-center ${item.warna} mb-4 group-hover:scale-105 transition-transform duration-300`}>
+                                    <div className={`w-14 h-14 mx-auto ${item.bg} rounded-2xl flex items-center justify-center ${item.warna} mb-4 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300`}>
                                         {item.icon}
                                     </div>
                                     <h3 className="text-sm font-bold text-white mb-1.5">{item.judul}</h3>
@@ -506,28 +562,33 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                                 </div>
                             )}
                         </div>
-                        <div ref={scrollContainerRef} className="flex overflow-x-auto gap-5 pb-6 snap-x snap-mandatory scroll-smooth" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-                            {portfolios.length === 0 ? (
-                                <div className="w-full text-center py-16 border-2 border-dashed border-slate-200 rounded-2xl">
-                                    <p className="text-slate-400">Belum ada portofolio yang diunggah.</p>
-                                </div>
-                            ) : (
-                                portfolios.map((item) => (
-                                    <div key={item.id} id={`porto-${item.id}`} className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-md transition-all duration-300 min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0 snap-center">
-                                        <div className="overflow-hidden bg-slate-100">
-                                            <img src={item.gambar} alt={item.judul} className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                                        </div>
-                                        <div className="p-5">
-                                            <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-lg mb-2">{item.kategori}</span>
-                                            <h3 className="text-sm font-bold text-slate-900 line-clamp-1">{item.judul}</h3>
-                                        </div>
+                        <div className="relative">
+                            <div className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-10 bg-gradient-to-r from-slate-50 to-transparent z-10" />
+                            <div className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-10 bg-gradient-to-l from-slate-50 to-transparent z-10" />
+
+                            <div ref={scrollContainerRef} className="flex overflow-x-auto gap-5 pb-6 snap-x snap-mandatory scroll-smooth" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+                                {portfolios.length === 0 ? (
+                                    <div className="w-full text-center py-16 border-2 border-dashed border-slate-200 rounded-2xl">
+                                        <p className="text-slate-400">Belum ada portofolio yang diunggah.</p>
                                     </div>
-                                ))
-                            )}
+                                ) : (
+                                    portfolios.map((item) => (
+                                        <div key={item.id} id={`porto-${item.id}`} className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-md transition-all duration-300 min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0 snap-center">
+                                            <div className="overflow-hidden bg-slate-100">
+                                                <img src={item.gambar} alt={item.judul} className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700 ease-out" loading="lazy" />
+                                            </div>
+                                            <div className="p-5">
+                                                <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-lg mb-2">{item.kategori}</span>
+                                                <h3 className="text-sm font-bold text-slate-900 line-clamp-1">{item.judul}</h3>
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
                         </div>
                         <div className="text-center mt-6">
-                            <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold rounded-xl transition-all duration-200">
-                                Minta Katalog Lengkap <IconWA />
+                            <a href="#kontak" className="inline-flex items-center gap-2 px-7 py-3 border-2 border-slate-300 text-slate-600 hover:bg-slate-800 hover:border-slate-800 hover:text-white font-semibold rounded-xl transition-all duration-200">
+                                Lihat Info Kontak
                             </a>
                         </div>
                     </div>
@@ -558,12 +619,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                                 ))}
                             </div>
                         </div>
-                        <div className="text-center mt-14">
-                            <p className="text-slate-400 mb-5">Siap memulai? Hubungi kami sekarang untuk langkah pertama.</p>
-                            <a href={linkWA} id="btn-cta-cara-pesan" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-xl shadow-sm transition-all duration-200">
-                                <IconWA /> Mulai Konsultasi Sekarang
-                            </a>
-                        </div>
+
                     </div>
                 </section>
 
@@ -622,11 +678,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                                 </div>
                             )}
                         </div>
-                        <div className="text-center mt-10">
-                            <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition-all duration-200">
-                                <IconWA /> Tanya Langsung via WhatsApp
-                            </a>
-                        </div>
+
                     </div>
                 </section>
 
@@ -662,10 +714,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                                 <p className="text-sm leading-relaxed text-slate-400 mb-4">
                                     Mitra konveksi terpercaya untuk seragam, jas almamater, kaos partai, dan jaket. Kualitas premium, harga pabrik langsung.
                                 </p>
-                                <p className="text-xs text-slate-500 mb-6">Berdiri sejak 2018 · CV. KonveksiKini Indonesia</p>
-                                <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-500 hover:bg-green-400 text-white text-sm font-semibold rounded-xl transition-colors">
-                                    <IconWA /> Hubungi via WA
-                                </a>
+                                <p className="text-xs text-slate-500">Berdiri sejak 2018 · CV. KonveksiKini Indonesia</p>
                             </div>
 
                             {/* Kolom 2 — Layanan (1.5/5) */}
@@ -674,7 +723,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                                 <ul className="space-y-2.5 text-sm">
                                     {['Jas Almamater', 'Seragam PDH / PDL', 'Kaos Partai', 'Jaket / Wearpack', 'Seragam Perusahaan'].map((l) => (
                                         <li key={l}>
-                                            <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{l}</a>
+                                            <a href="#layanan" className="hover:text-white transition-colors">{l}</a>
                                         </li>
                                     ))}
                                 </ul>
