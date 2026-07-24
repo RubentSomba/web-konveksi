@@ -5,7 +5,7 @@ import { useState } from 'react';
 export default function Index({ auth, portfolios }) {
     const { data, setData, post, processing, errors, reset, clearErrors } = useForm({
         judul: '',
-        kategori: 'Jas Almamater',
+        kategori: '',
         gambar: null,
     });
 
@@ -108,12 +108,14 @@ export default function Index({ auth, portfolios }) {
                                     <select
                                         value={data.kategori}
                                         onChange={(e) => setData('kategori', e.target.value)}
+                                        required
                                         className="w-full rounded-xl border-slate-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
                                     >
-                                        <option value="Jas Almamater">Jas Almamater</option>
-                                        <option value="Seragam PDH / PDL">Seragam PDH / PDL</option>
-                                        <option value="Kaos Partai">Kaos Partai</option>
-                                        <option value="Jaket / Wearpack">Jaket / Wearpack</option>
+                                        <option value="" disabled>-- Pilih Kategori Produk --</option>
+                                        <option value="Seragam PDH">Seragam PDH</option>
+                                        <option value="Seragam PDL">Seragam PDL</option>
+                                        <option value="Jas Almamater Kampus">Jas Almamater Kampus</option>
+                                        <option value="Jas Almamater Sekolah">Jas Almamater Sekolah</option>
                                     </select>
                                     {errors.kategori && <p className="text-red-500 text-xs mt-1">{errors.kategori}</p>}
                                 </div>
@@ -245,12 +247,14 @@ export default function Index({ auth, portfolios }) {
                                 <select
                                     value={data.kategori}
                                     onChange={(e) => setData('kategori', e.target.value)}
+                                    required
                                     className="w-full rounded-xl border-slate-300 focus:border-amber-500 focus:ring-amber-500 text-sm"
                                 >
-                                    <option value="Jas Almamater">Jas Almamater</option>
-                                    <option value="Seragam PDH / PDL">Seragam PDH / PDL</option>
-                                    <option value="Kaos Partai">Kaos Partai</option>
-                                    <option value="Jaket / Wearpack">Jaket / Wearpack</option>
+                                    <option value="" disabled>-- Pilih Kategori Produk --</option>
+                                    <option value="Seragam PDH">Seragam PDH</option>
+                                    <option value="Seragam PDL">Seragam PDL</option>
+                                    <option value="Jas Almamater Kampus">Jas Almamater Kampus</option>
+                                    <option value="Jas Almamater Sekolah">Jas Almamater Sekolah</option>
                                 </select>
                                 {errors.kategori && <p className="text-red-500 text-xs mt-1">{errors.kategori}</p>}
                             </div>

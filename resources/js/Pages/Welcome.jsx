@@ -81,35 +81,35 @@ const IconQuote = () => (
 /* --- Static Data --- */
 const layanan = [
     {
-        id: 'layanan-jas-almamater',
-        icon: <IconSuit />,
-        judul: 'Jas Almamater',
-        deskripsi: 'Produksi jas almamater berkualitas tinggi untuk universitas, sekolah, dan organisasi. Pilihan bahan premium dengan jahitan rapi dan presisi.',
+        id: 'layanan-seragam-pdh',
+        icon: <IconShirt />,
+        judul: 'Seragam PDH',
+        deskripsi: 'Seragam Pakaian Dinas Harian untuk instansi, perusahaan, dan organisasi dengan bahan nyaman, elegan, dan jahitan rapi.',
         badge: 'Terlaris',
         warnaBadge: 'bg-blue-600 text-white',
     },
     {
-        id: 'layanan-seragam-pdh',
-        icon: <IconShirt />,
-        judul: 'Seragam PDH / PDL',
-        deskripsi: 'Seragam Pakaian Dinas Harian dan Lapangan untuk instansi pemerintah, perusahaan, hingga organisasi kemasyarakatan dengan standar kerapian tinggi.',
+        id: 'layanan-seragam-pdl',
+        icon: <IconJacket />,
+        judul: 'Seragam PDL',
+        deskripsi: 'Seragam Pakaian Dinas Lapangan yang tangguh, awet, dan fungsional untuk kebutuhan operasional outdoor dan teknis.',
         badge: 'Populer',
         warnaBadge: 'bg-slate-700 text-white',
     },
     {
-        id: 'layanan-kaos-partai',
-        icon: <IconFlag />,
-        judul: 'Kaos Partai',
-        deskripsi: 'Produksi kaos partai dan kampanye dalam jumlah besar. Sablon berkualitas, warna tajam, dan pengerjaan cepat untuk logistik kampanye Anda.',
-        badge: 'Cepat',
+        id: 'layanan-almamater-kampus',
+        icon: <IconSuit />,
+        judul: 'Jas Almamater Kampus',
+        deskripsi: 'Produksi jas almamater kampus/universitas berkualitas tinggi dengan pilihan bahan premium, furing rapi, dan bordir presisi.',
+        badge: 'Rekomendasi',
         warnaBadge: 'bg-sky-500 text-white',
     },
     {
-        id: 'layanan-jaket-wearpack',
-        icon: <IconJacket />,
-        judul: 'Jaket / Wearpack',
-        deskripsi: 'Jaket komunitas, jaket organisasi, hingga wearpack safety untuk kebutuhan industri. Bahan tebal dan nyaman dengan desain sesuai permintaan.',
-        badge: 'Baru',
+        id: 'layanan-almamater-sekolah',
+        icon: <IconSuit />,
+        judul: 'Jas Almamater Sekolah',
+        deskripsi: 'Pembuatan jas almamater OSIS, SMA/SMK, hingga pondok pesantren dengan harga kompetitif tanpa mengurangi kualitas.',
+        badge: 'Spesialis',
         warnaBadge: 'bg-emerald-600 text-white',
     },
 ];
@@ -225,22 +225,23 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
     }, []);
 
     const [activeCategory, setActiveCategory] = useState('Semua');
+    const [visibleCount, setVisibleCount] = useState(6);
 
-    const portfolioCategories = ['Semua', 'Jas Almamater', 'Seragam PDH / PDL', 'Kaos Partai', 'Jaket / Wearpack'];
+    const handleCategoryChange = (cat) => {
+        setActiveCategory(cat);
+        setVisibleCount(6);
+    };
+
+    const portfolioCategories = ['Semua', 'Seragam PDH', 'Seragam PDL', 'Jas Almamater Kampus', 'Jas Almamater Sekolah'];
+
+    // Normalisasi string untuk Exact Category Matching agar tidak tercampur antar kategori
+    const normalizeCategory = (str) => (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
 
     const filteredPortfolios = activeCategory === 'Semua'
         ? safePortfolios
-        : safePortfolios.filter(p => {
-            const dbCat = (p?.kategori || '').toLowerCase();
-            const btnCat = activeCategory.toLowerCase();
+        : safePortfolios.filter(p => normalizeCategory(p?.kategori) === normalizeCategory(activeCategory));
 
-            // Pecah nama kategori di tombol berdasarkan garis miring atau spasi
-            // Contoh: "Seragam PDH / PDL" menjadi array -> ["seragam", "pdh", "pdl"]
-            const keywords = btnCat.split(/[\/\s]+/).filter(w => w.length > 2);
-
-            // Cek apakah kategori di database mengandung setidaknya salah satu kata kunci tersebut
-            return keywords.some(keyword => dbCat.includes(keyword));
-        });
+    const displayedPortfolios = filteredPortfolios.slice(0, visibleCount);
 
     const navItems = [
         { label: 'Beranda', href: '#beranda' },
@@ -555,7 +556,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                             {portfolioCategories.map((cat) => (
                                 <button
                                     key={cat}
-                                    onClick={() => setActiveCategory(cat)}
+                                    onClick={() => handleCategoryChange(cat)}
                                     className={`px-4 py-2 text-sm rounded-xl transition-all duration-200 ${
                                         activeCategory === cat
                                             ? 'bg-blue-600 text-white font-semibold shadow-sm'
@@ -569,12 +570,12 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
 
                         {/* Grid Galeri */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredPortfolios.length === 0 ? (
+                            {displayedPortfolios.length === 0 ? (
                                 <div className="col-span-full text-center py-16 border-2 border-dashed border-slate-200 rounded-2xl">
                                     <p className="text-slate-400">Belum ada portofolio untuk kategori ini.</p>
                                 </div>
                             ) : (
-                                filteredPortfolios.map((item) => (
+                                displayedPortfolios.map((item) => (
                                     <div key={item.id} id={`porto-${item.id}`} className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-md transition-all duration-300">
                                         <div className="overflow-hidden bg-slate-100">
                                             <img src={item.gambar} alt={item.judul} className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700 ease-out" loading="lazy" />
@@ -588,10 +589,31 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                             )}
                         </div>
 
-                        <div className="text-center mt-10">
-                            <a href="#kontak" className="inline-flex items-center gap-2 px-7 py-3 border-2 border-slate-300 text-slate-600 hover:bg-slate-800 hover:border-slate-800 hover:text-white font-semibold rounded-xl transition-all duration-200">
-                                Lihat Info Kontak
-                            </a>
+                        {/* Tombol Tampilkan Lebih Banyak / Lebih Sedikit */}
+                        <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
+                            {filteredPortfolios.length > visibleCount && (
+                                <button
+                                    onClick={() => setVisibleCount((prev) => prev + 6)}
+                                    className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-md shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5"
+                                >
+                                    <span>Tampilkan Lebih Banyak ({filteredPortfolios.length - visibleCount} foto tersisa)</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                </button>
+                            )}
+
+                            {visibleCount > 6 && (
+                                <button
+                                    onClick={() => setVisibleCount(6)}
+                                    className="inline-flex items-center gap-2 px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-all duration-200"
+                                >
+                                    <span>Tampilkan Lebih Sedikit</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                    </svg>
+                                </button>
+                            )}
                         </div>
                     </div>
                 </section>
