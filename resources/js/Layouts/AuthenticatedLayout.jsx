@@ -62,9 +62,7 @@ export default function AuthenticatedLayout({ user, header, children }) {
     return (
         <div className="min-h-screen bg-slate-100 flex">
 
-            {/* ======================================= */}
-            {/* SIDEBAR */}
-            {/* ======================================= */}
+            {/* Sidebar */}
             <aside className="w-64 bg-slate-900 border-r border-slate-800 hidden md:flex flex-col flex-shrink-0">
 
                 {/* Brand */}
@@ -119,9 +117,7 @@ export default function AuthenticatedLayout({ user, header, children }) {
                 </div>
             </aside>
 
-            {/* ======================================= */}
-            {/* AREA KONTEN UTAMA */}
-            {/* ======================================= */}
+            {/* Main Content Area */}
             <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
 
                 {/* Topbar */}

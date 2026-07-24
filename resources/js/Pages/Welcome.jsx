@@ -1,9 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
-// ============================================================
-// IKON SVG
-// ============================================================
+/* --- SVG Icons --- */
 const IconShirt = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 3H5.5L2 7l3 2 1-1.5V20h12V7.5L19 9l3-2-3.5-4H14s-.5 2-2.5 2S9 3 9 3Z" />
@@ -80,9 +78,7 @@ const IconQuote = () => (
     </svg>
 );
 
-// ============================================================
-// DATA KONTEN STATIS
-// ============================================================
+/* --- Static Data --- */
 const layanan = [
     {
         id: 'layanan-jas-almamater',
@@ -181,9 +177,7 @@ const alurPemesanan = [
     },
 ];
 
-// ============================================================
-// KOMPONEN FAQ ACCORDION
-// ============================================================
+/* --- FAQ Accordion Item --- */
 function FaqItem({ item }) {
     const [open, setOpen] = useState(false);
     return (
@@ -204,11 +198,14 @@ function FaqItem({ item }) {
     );
 }
 
-// ============================================================
-// KOMPONEN UTAMA
-// ============================================================
-export default function Welcome({ auth, portfolios, settings, testimonials, faqs }) {
-    const nomorWA = settings.contact_wa || '6281234567890';
+/* --- Main Component --- */
+export default function Welcome({ auth = {}, portfolios = [], settings = {}, testimonials = [], faqs = [] }) {
+    const safeSettings = settings || {};
+    const safePortfolios = Array.isArray(portfolios) ? portfolios : [];
+    const safeTestimonials = Array.isArray(testimonials) ? testimonials : [];
+    const safeFaqs = Array.isArray(faqs) ? faqs : [];
+
+    const nomorWA = safeSettings.contact_wa || '6281234567890';
     const pesanWA = encodeURIComponent('Halo, saya ingin konsultasi mengenai jasa konveksi Anda. Mohon informasinya.');
     const linkWA = `https://wa.me/${nomorWA}?text=${pesanWA}`;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -227,9 +224,23 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const scrollContainerRef = useRef(null);
-    const scrollLeft = () => scrollContainerRef.current?.scrollBy({ left: -360, behavior: 'smooth' });
-    const scrollRight = () => scrollContainerRef.current?.scrollBy({ left: 360, behavior: 'smooth' });
+    const [activeCategory, setActiveCategory] = useState('Semua');
+
+    const portfolioCategories = ['Semua', 'Jas Almamater', 'Seragam PDH / PDL', 'Kaos Partai', 'Jaket / Wearpack'];
+
+    const filteredPortfolios = activeCategory === 'Semua'
+        ? safePortfolios
+        : safePortfolios.filter(p => {
+            const dbCat = (p?.kategori || '').toLowerCase();
+            const btnCat = activeCategory.toLowerCase();
+
+            // Pecah nama kategori di tombol berdasarkan garis miring atau spasi
+            // Contoh: "Seragam PDH / PDL" menjadi array -> ["seragam", "pdh", "pdl"]
+            const keywords = btnCat.split(/[\/\s]+/).filter(w => w.length > 2);
+
+            // Cek apakah kategori di database mengandung setidaknya salah satu kata kunci tersebut
+            return keywords.some(keyword => dbCat.includes(keyword));
+        });
 
     const navItems = [
         { label: 'Beranda', href: '#beranda' },
@@ -247,9 +258,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
 
             <div className="min-h-screen bg-white font-sans antialiased">
 
-                {/* ============================================================ */}
-                {/* NAVBAR */}
-                {/* ============================================================ */}
+                {/* Navigation Bar */}
                 <nav
                     id="navbar"
                     className={`fixed top-0 left-0 right-0 z-[9999] w-full transition-all duration-300 ${
@@ -311,10 +320,8 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </nav>
 
-                {/* ============================================================ */}
-                {/* SECTION 1 — HERO (DARK — foto background) */}
-                {/* ============================================================ */}
-                <section id="beranda" className="relative pt-32 pb-24 lg:pt-36 lg:pb-40" style={{ backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.50), rgba(15, 23, 42, 0.70)), url('${settings.hero_bg || 'images/hero_beranda.jpg'}')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+                {/* Section 1: Hero */}
+                <section id="beranda" className="relative pt-32 pb-24 lg:pt-36 lg:pb-40" style={{ backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.50), rgba(15, 23, 42, 0.70)), url('${safeSettings.hero_bg || 'images/hero_beranda.jpg'}')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
@@ -322,13 +329,13 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                             <div className="flex-1 text-center lg:text-left">
                                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-white/80 text-xs font-semibold uppercase tracking-widest mb-6">
                                     <span className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
-                                    {settings.hero_badge}
+                                    {safeSettings.hero_badge}
                                 </div>
                                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6">
-                                    {settings.hero_title}
+                                    {safeSettings.hero_title}
                                 </h1>
                                 <p className="text-slate-300 text-lg lg:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10">
-                                    {settings.hero_description}
+                                    {safeSettings.hero_description}
                                 </p>
                                 <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
                                     <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5">
@@ -379,9 +386,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
 
 
 
-                {/* ============================================================ */}
-                {/* SECTION 2 — TENTANG KAMI (BENTO GRID) */}
-                {/* ============================================================ */}
+                {/* Section 2: Tentang Kami (Bento Grid) */}
                 <section id="tentang-kami" className="py-20 lg:py-28 bg-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -403,13 +408,13 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                                         Tentang KonveksiKini
                                     </span>
                                     <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4 leading-tight tracking-tight">
-                                        {settings.about_title}
+                                        {safeSettings.about_title}
                                     </h3>
                                     <p className="text-slate-600 text-base leading-relaxed mb-4">
-                                        {settings.about_description_1}
+                                        {safeSettings.about_description_1}
                                     </p>
                                     <p className="text-slate-500 text-sm leading-relaxed">
-                                        {settings.about_description_2}
+                                        {safeSettings.about_description_2}
                                     </p>
                                 </div>
                                 <div className="mt-8 pt-6 border-t border-slate-200/80 flex items-center justify-between">
@@ -488,9 +493,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
-                {/* ============================================================ */}
-                {/* SECTION 3 — LAYANAN (BG-SLATE-50) */}
-                {/* ============================================================ */}
+                {/* Section 3: Layanan */}
                 <section id="layanan" className="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-14">
@@ -516,9 +519,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
-                {/* ============================================================ */}
-                {/* SECTION 4 — KEUNGGULAN (BG-SLATE-900 DARK) */}
-                {/* ============================================================ */}
+                {/* Section 4: Keunggulan */}
                 <section id="keunggulan" className="py-20 lg:py-28 bg-slate-900">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-14">
@@ -540,53 +541,54 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
-                {/* ============================================================ */}
-                {/* SECTION 5 — PORTOFOLIO (BG-SLATE-50) */}
-                {/* ============================================================ */}
+                {/* Section 5: Portofolio */}
                 <section id="portofolio" className="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
-                            <div>
-                                <span className="inline-block px-3 py-1 bg-blue-600 text-white text-xs font-bold uppercase tracking-widest rounded-lg mb-4">Hasil Karya Kami</span>
-                                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-3 tracking-tight">Portofolio Produksi</h2>
-                                <p className="text-slate-500 text-lg leading-relaxed max-w-xl">Beberapa contoh hasil produksi terbaik kami untuk berbagai klien dari seluruh Indonesia.</p>
-                            </div>
-                            {portfolios.length > 0 && (
-                                <div className="flex gap-2 flex-shrink-0">
-                                    <button onClick={scrollLeft} className="w-11 h-11 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 shadow-sm transition-all" aria-label="Geser ke kiri">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
-                                    </button>
-                                    <button onClick={scrollRight} className="w-11 h-11 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 shadow-sm transition-all" aria-label="Geser ke kanan">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
-                                    </button>
+                        <div className="text-center max-w-2xl mx-auto mb-8">
+                            <span className="inline-block px-3 py-1 bg-blue-600 text-white text-xs font-bold uppercase tracking-widest rounded-lg mb-4">Hasil Karya Kami</span>
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-3 tracking-tight">Portofolio Produksi</h2>
+                            <p className="text-slate-500 text-lg leading-relaxed">Beberapa contoh hasil produksi terbaik kami untuk berbagai klien dari seluruh Indonesia.</p>
+                        </div>
+
+                        {/* Filter Buttons */}
+                        <div className="flex flex-wrap items-center justify-center gap-2 mb-10 mt-6">
+                            {portfolioCategories.map((cat) => (
+                                <button
+                                    key={cat}
+                                    onClick={() => setActiveCategory(cat)}
+                                    className={`px-4 py-2 text-sm rounded-xl transition-all duration-200 ${
+                                        activeCategory === cat
+                                            ? 'bg-blue-600 text-white font-semibold shadow-sm'
+                                            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 font-medium'
+                                    }`}
+                                >
+                                    {cat}
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Grid Galeri */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {filteredPortfolios.length === 0 ? (
+                                <div className="col-span-full text-center py-16 border-2 border-dashed border-slate-200 rounded-2xl">
+                                    <p className="text-slate-400">Belum ada portofolio untuk kategori ini.</p>
                                 </div>
+                            ) : (
+                                filteredPortfolios.map((item) => (
+                                    <div key={item.id} id={`porto-${item.id}`} className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-md transition-all duration-300">
+                                        <div className="overflow-hidden bg-slate-100">
+                                            <img src={item.gambar} alt={item.judul} className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700 ease-out" loading="lazy" />
+                                        </div>
+                                        <div className="p-5">
+                                            <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-lg mb-2">{item.kategori}</span>
+                                            <h3 className="text-sm font-bold text-slate-900 line-clamp-1">{item.judul}</h3>
+                                        </div>
+                                    </div>
+                                ))
                             )}
                         </div>
-                        <div className="relative">
-                            <div className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-10 bg-gradient-to-r from-slate-50 to-transparent z-10" />
-                            <div className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-10 bg-gradient-to-l from-slate-50 to-transparent z-10" />
 
-                            <div ref={scrollContainerRef} className="flex overflow-x-auto gap-5 pb-6 snap-x snap-mandatory scroll-smooth" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-                                {portfolios.length === 0 ? (
-                                    <div className="w-full text-center py-16 border-2 border-dashed border-slate-200 rounded-2xl">
-                                        <p className="text-slate-400">Belum ada portofolio yang diunggah.</p>
-                                    </div>
-                                ) : (
-                                    portfolios.map((item) => (
-                                        <div key={item.id} id={`porto-${item.id}`} className="group relative overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white hover:shadow-md transition-all duration-300 min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0 snap-center">
-                                            <div className="overflow-hidden bg-slate-100">
-                                                <img src={item.gambar} alt={item.judul} className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700 ease-out" loading="lazy" />
-                                            </div>
-                                            <div className="p-5">
-                                                <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-lg mb-2">{item.kategori}</span>
-                                                <h3 className="text-sm font-bold text-slate-900 line-clamp-1">{item.judul}</h3>
-                                            </div>
-                                        </div>
-                                    ))
-                                )}
-                            </div>
-                        </div>
-                        <div className="text-center mt-6">
+                        <div className="text-center mt-10">
                             <a href="#kontak" className="inline-flex items-center gap-2 px-7 py-3 border-2 border-slate-300 text-slate-600 hover:bg-slate-800 hover:border-slate-800 hover:text-white font-semibold rounded-xl transition-all duration-200">
                                 Lihat Info Kontak
                             </a>
@@ -594,9 +596,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
-                {/* ============================================================ */}
-                {/* SECTION 6 — CARA PESAN (BG-SLATE-900 DARK) */}
-                {/* ============================================================ */}
+                {/* Section 6: Cara Pesan */}
                 <section id="cara-pesan" className="py-20 lg:py-28 bg-slate-900">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-16">
@@ -623,9 +623,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
-                {/* ============================================================ */}
-                {/* SECTION 7 — TESTIMONI (BG-SLATE-900 DARK) */}
-                {/* ============================================================ */}
+                {/* Section 7: Testimoni */}
                 <section id="testimoni" className="py-20 lg:py-28 bg-slate-900">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-14">
@@ -659,9 +657,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
-                {/* ============================================================ */}
-                {/* SECTION 8 — FAQ (BG-WHITE) */}
-                {/* ============================================================ */}
+                {/* Section 8: FAQ */}
                 <section id="faq" className="py-20 lg:py-28 bg-white">
                     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-12">
@@ -682,9 +678,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
-                {/* ============================================================ */}
-                {/* SECTION 9 — CTA BANNER (BG-BLUE-600 SOLID) */}
-                {/* ============================================================ */}
+                {/* Section 9: CTA Banner */}
                 <section className="py-16 bg-blue-600">
                     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                         <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4 tracking-tight">Siap Memulai Pesanan Anda?</h3>
@@ -695,9 +689,7 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                     </div>
                 </section>
 
-                {/* ============================================================ */}
-                {/* FOOTER (BG-SLATE-900) */}
-                {/* ============================================================ */}
+                {/* Footer */}
                 <footer id="kontak" className="bg-slate-900 text-slate-400">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
                         {/* Grid 3-kolom: Logo (lebar) | Layanan | Kontak+Jam */}
@@ -736,25 +728,25 @@ export default function Welcome({ auth, portfolios, settings, testimonials, faqs
                                     <li className="flex items-start gap-2.5">
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 mt-0.5 flex-shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
                                         <div>
-                                            <span>{settings.contact_address}</span>
-                                            <a href={settings.contact_maps_link} target="_blank" rel="noopener noreferrer" className="block text-blue-400 hover:text-blue-300 mt-1 text-xs underline">Lihat di Google Maps</a>
+                                            <span>{safeSettings.contact_address}</span>
+                                            <a href={safeSettings.contact_maps_link} target="_blank" rel="noopener noreferrer" className="block text-blue-400 hover:text-blue-300 mt-1 text-xs underline">Lihat di Google Maps</a>
                                         </div>
                                     </li>
                                     <li className="flex items-center gap-2.5">
                                         <span className="text-green-400 flex-shrink-0"><IconWA /></span>
-                                        <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">+{settings.contact_wa}</a>
+                                        <a href={linkWA} target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">+{safeSettings.contact_wa}</a>
                                     </li>
                                     <li className="flex items-center gap-2.5">
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 flex-shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
-                                        <a href={`mailto:${settings.contact_email}`} className="hover:text-blue-400 transition-colors">{settings.contact_email}</a>
+                                        <a href={`mailto:${safeSettings.contact_email}`} className="hover:text-blue-400 transition-colors">{safeSettings.contact_email}</a>
                                     </li>
                                 </ul>
 
                                 <h4 className="text-white font-bold mb-3 text-sm uppercase tracking-widest">Jam Operasional</h4>
                                 <div className="text-sm text-slate-400 space-y-2">
-                                    <div className="flex justify-between gap-4"><span>Senin – Jumat</span> <span className="text-slate-200 font-medium">{settings.hours_weekday || '08:00 - 17:00'}</span></div>
-                                    <div className="flex justify-between gap-4"><span>Sabtu</span> <span className="text-slate-200 font-medium">{settings.hours_saturday || '08:00 - 14:00'}</span></div>
-                                    <div className="flex justify-between gap-4"><span>Minggu</span> <span className="text-red-400 font-medium">{settings.hours_sunday || 'Tutup'}</span></div>
+                                    <div className="flex justify-between gap-4"><span>Senin – Jumat</span> <span className="text-slate-200 font-medium">{safeSettings.hours_weekday || '08:00 - 17:00'}</span></div>
+                                    <div className="flex justify-between gap-4"><span>Sabtu</span> <span className="text-slate-200 font-medium">{safeSettings.hours_saturday || '08:00 - 14:00'}</span></div>
+                                    <div className="flex justify-between gap-4"><span>Minggu</span> <span className="text-red-400 font-medium">{safeSettings.hours_sunday || 'Tutup'}</span></div>
                                 </div>
                             </div>
                         </div>

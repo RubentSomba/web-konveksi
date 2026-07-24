@@ -99,9 +99,7 @@ export default function Index({ auth, testimonials }) {
                         </div>
                     )}
 
-                    {/* =============================== */}
-                    {/* FORM TAMBAH / EDIT              */}
-                    {/* =============================== */}
+                    {/* Form Create / Edit */}
                     <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
                         <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
                             <span className={`w-3 h-3 rounded-full ${isEditing ? 'bg-amber-500' : 'bg-blue-600'}`} />
@@ -194,9 +192,7 @@ export default function Index({ auth, testimonials }) {
                         </form>
                     </div>
 
-                    {/* =============================== */}
-                    {/* DAFTAR TESTIMONI                */}
-                    {/* =============================== */}
+                    {/* Testimonial List */}
                     <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
                         <h3 className="text-lg font-bold text-slate-800 mb-6">
                             Daftar Testimoni Terpasang
