@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="id">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="KonveksiKini - Pabrik Konveksi Seragam Kerja, PDH, PDL, dan Jas Almamater Berkualitas dan Terpercaya.">
+        
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
