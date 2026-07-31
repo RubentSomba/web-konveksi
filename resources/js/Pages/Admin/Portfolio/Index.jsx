@@ -2,7 +2,9 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm, router } from '@inertiajs/react';
 import { useState } from 'react';
 
-export default function Index({ auth, portfolios }) {
+export default function Index({ auth, portfolios, categories = [] }) {
+    const defaultCategories = ['Seragam PDH', 'Seragam PDL', 'Jas Almamater Kampus', 'Jas Almamater Sekolah'];
+    const categoryOptions = categories.length > 0 ? categories.map(c => c.nama) : defaultCategories;
     const { data, setData, post, processing, errors, reset, clearErrors } = useForm({
         judul: '',
         kategori: '',
@@ -112,10 +114,9 @@ export default function Index({ auth, portfolios }) {
                                         className="w-full rounded-xl border-slate-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
                                     >
                                         <option value="" disabled>-- Pilih Kategori Produk --</option>
-                                        <option value="Seragam PDH">Seragam PDH</option>
-                                        <option value="Seragam PDL">Seragam PDL</option>
-                                        <option value="Jas Almamater Kampus">Jas Almamater Kampus</option>
-                                        <option value="Jas Almamater Sekolah">Jas Almamater Sekolah</option>
+                                        {categoryOptions.map((catName) => (
+                                            <option key={catName} value={catName}>{catName}</option>
+                                        ))}
                                     </select>
                                     {errors.kategori && <p className="text-red-500 text-xs mt-1">{errors.kategori}</p>}
                                 </div>
@@ -251,10 +252,9 @@ export default function Index({ auth, portfolios }) {
                                     className="w-full rounded-xl border-slate-300 focus:border-amber-500 focus:ring-amber-500 text-sm"
                                 >
                                     <option value="" disabled>-- Pilih Kategori Produk --</option>
-                                    <option value="Seragam PDH">Seragam PDH</option>
-                                    <option value="Seragam PDL">Seragam PDL</option>
-                                    <option value="Jas Almamater Kampus">Jas Almamater Kampus</option>
-                                    <option value="Jas Almamater Sekolah">Jas Almamater Sekolah</option>
+                                    {categoryOptions.map((catName) => (
+                                        <option key={catName} value={catName}>{catName}</option>
+                                    ))}
                                 </select>
                                 {errors.kategori && <p className="text-red-500 text-xs mt-1">{errors.kategori}</p>}
                             </div>

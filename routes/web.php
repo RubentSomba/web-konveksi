@@ -5,6 +5,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\FaqController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Models\Portfolio;
 use App\Models\Setting;
 use App\Models\Testimonial;
@@ -22,8 +23,12 @@ Route::get('/', function () {
         'settings'     => Setting::pluck('value', 'key')->toArray(),
         'testimonials' => Testimonial::orderBy('urutan')->orderBy('id')->get(),
         'faqs'         => Faq::orderBy('urutan')->orderBy('id')->get(),
+        'categories'   => \App\Models\Category::all(),
     ]);
 });
+
+// Route Public FAQ Page
+Route::get('/faq', [FaqController::class, 'publicIndex'])->name('faq.public');
 
 // Route Admin Panel
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -33,9 +38,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 'portfolio'   => Portfolio::count(),
                 'testimonial' => Testimonial::count(),
                 'faq'         => Faq::count(),
+                'category'    => \App\Models\Category::count(),
             ],
         ]);
     })->name('dashboard');
+
+    // Kategori Portofolio
+    Route::get('/admin/categories', [CategoryController::class, 'index'])->name('admin.categories.index');
+    Route::post('/admin/categories', [CategoryController::class, 'store'])->name('admin.categories.store');
+    Route::put('/admin/categories/{category}', [CategoryController::class, 'update'])->name('admin.categories.update');
+    Route::delete('/admin/categories/{category}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
 
     // Portofolio
     Route::get('/admin/portfolios', [PortfolioController::class, 'index'])->name('admin.portfolios.index');

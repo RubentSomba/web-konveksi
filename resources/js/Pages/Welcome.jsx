@@ -199,7 +199,7 @@ function FaqItem({ item }) {
 }
 
 /* --- Main Component --- */
-export default function Welcome({ auth = {}, portfolios = [], settings = {}, testimonials = [], faqs = [] }) {
+export default function Welcome({ auth = {}, portfolios = [], settings = {}, testimonials = [], faqs = [], categories = [] }) {
     const safeSettings = settings || {};
     const safePortfolios = Array.isArray(portfolios) ? portfolios : [];
     const safeTestimonials = Array.isArray(testimonials) ? testimonials : [];
@@ -232,7 +232,9 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
         setVisibleCount(6);
     };
 
-    const portfolioCategories = ['Semua', 'Seragam PDH', 'Seragam PDL', 'Jas Almamater Kampus', 'Jas Almamater Sekolah'];
+    const defaultCategories = ['Seragam PDH', 'Seragam PDL', 'Jas Almamater Kampus', 'Jas Almamater Sekolah'];
+    const dynamicCatNames = (categories && categories.length > 0) ? categories.map(c => c.nama) : defaultCategories;
+    const portfolioCategories = ['Semua', ...dynamicCatNames];
 
     // Normalisasi string untuk Exact Category Matching agar tidak tercampur antar kategori
     const normalizeCategory = (str) => (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -296,7 +298,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                         Dashboard
                                     </Link>
                                 ) : null}
-                                <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="xl:hidden relative z-[99999] inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none transition-all duration-200">
+                                <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/10 transition-all duration-200" aria-label="Buka menu navigasi">
                                     {mobileMenuOpen ? (
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                                     ) : (
@@ -344,7 +346,6 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                     </a>
                                     <a href="#layanan" id="btn-lihat-layanan" className="inline-flex items-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-base rounded-xl transition-all duration-200">
                                         Lihat Layanan
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="m19 9-7 7-7-7" /></svg>
                                     </a>
                                 </div>
                             </div>
@@ -511,7 +512,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                         </div>
                                         <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${item.warnaBadge}`}>{item.badge}</span>
                                     </div>
-                                    <div className="text-2xl font-black text-slate-100 mb-2 select-none">{String(idx + 1).padStart(2, '0')}</div>
+                                    <div className="text-2xl font-black text-slate-300 mb-2 select-none">{String(idx + 1).padStart(2, '0')}</div>
                                     <h3 className="text-base font-bold text-slate-900 mb-2 tracking-tight">{item.judul}</h3>
                                     <p className="text-slate-500 text-sm leading-relaxed">{item.deskripsi}</p>
                                 </div>
@@ -627,7 +628,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                             <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">Proses pemesanan yang transparan dan mudah dipahami, hanya dalam 4 langkah sederhana.</p>
                         </div>
                         <div className="relative">
-                            <div className="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-px bg-slate-700" aria-hidden="true" />
+                            <div className="hidden lg:block absolute top-8 left-[15%] right-[15%] h-px bg-slate-700/80" aria-hidden="true" />
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                                 {alurPemesanan.map((item, idx) => (
                                     <div key={item.step} className="relative text-center">
@@ -646,7 +647,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                 </section>
 
                 {/* Section 7: Testimoni */}
-                <section id="testimoni" className="py-20 lg:py-28 bg-slate-900">
+                <section id="testimoni" className="py-20 lg:py-28 bg-slate-950">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-14">
                             <span className="inline-block px-3 py-1 bg-blue-600 text-white text-xs font-bold uppercase tracking-widest rounded-lg mb-4">Kata Klien Kami</span>
@@ -688,13 +689,19 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                             <p className="text-slate-500 text-lg leading-relaxed">Tidak menemukan jawaban yang Anda cari? Langsung hubungi kami via WhatsApp.</p>
                         </div>
                         <div className="space-y-3">
-                            {(faqs && faqs.length > 0) ? faqs.map((item) => (
+                            {(faqs && faqs.length > 0) ? faqs.slice(0, 4).map((item) => (
                                 <FaqItem key={item.id} item={item} />
                             )) : (
                                 <div className="text-center py-12 border-2 border-dashed border-slate-200 rounded-2xl">
                                     <p className="text-slate-400">Belum ada FAQ yang diterbitkan.</p>
                                 </div>
                             )}
+                        </div>
+
+                        <div className="text-center mt-8">
+                            <a href="/faq" className="inline-flex items-center gap-2 font-semibold text-blue-600 hover:text-blue-700">
+                                Lihat Semua Pertanyaan (FAQ) &rarr;
+                            </a>
                         </div>
 
                     </div>
@@ -782,7 +789,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                 </footer>
 
                 {/* Tombol WA Floating */}
-                <a href={linkWA} id="btn-wa-floating" target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-[999] w-14 h-14 bg-green-500 hover:bg-green-400 text-white rounded-2xl shadow-lg flex items-center justify-center hover:-translate-y-1 transition-all duration-200">
+                <a href={linkWA} id="btn-wa-floating" target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-[999] w-14 h-14 bg-green-500 hover:bg-green-400 text-white rounded-2xl shadow-lg flex items-center justify-center hover:-translate-y-1 transition-all duration-200" aria-label="Hubungi via WhatsApp">
                     <IconWA size="lg" />
                 </a>
             </div>

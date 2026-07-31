@@ -8,6 +8,15 @@ use Inertia\Inertia;
 
 class FaqController extends Controller
 {
+    public function publicIndex()
+    {
+        $faqs = Faq::orderBy('urutan')->orderBy('id')->get();
+
+        return Inertia::render('FaqPublic', [
+            'faqs' => $faqs,
+        ]);
+    }
+
     public function index()
     {
         $faqs = Faq::orderBy('urutan')->orderBy('id')->get();

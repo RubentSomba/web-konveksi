@@ -12,8 +12,10 @@ class PortfolioController extends Controller
     public function index()
     {
         $portfolios = Portfolio::latest()->get();
+        $categories = \App\Models\Category::all();
         return Inertia::render('Admin/Portfolio/Index', [
-            'portfolios' => $portfolios
+            'portfolios' => $portfolios,
+            'categories' => $categories,
         ]);
     }
 
