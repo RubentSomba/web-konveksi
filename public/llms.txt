@@ -1,14 +1,14 @@
 # KonveksiKini - Pabrik Konveksi Seragam & Jas Almamater B2B
 
-> KonveksiKini adalah perusahaan manufaktur dan konveksi B2B terpercaya di Indonesia sejak 2018, berfokus pada produksi partai besar untuk seragam kerja, pakaian dinas, dan jas almamater.
+> KonveksiKini adalah perusahaan manufaktur dan konveksi B2B terpercaya di Indonesia sejak 2018.
 
-## Layanan Utama
-- **Seragam PDH**: Pakaian Dinas Harian untuk instansi kantor dan perusahaan.
-- **Seragam PDL**: Pakaian Dinas Lapangan tangguh dan awet untuk operasional lapangan.
-- **Jas Almamater Kampus**: Jas almamater universitas bermaterial premium dan bordir presisi.
-- **Jas Almamater Sekolah**: Jas almamater SMA/SMK dan OSIS dengan harga kompetitif.
+## Layanan
+- [Seragam PDH](http://127.0.0.1:8000/#layanan): Pakaian Dinas Harian untuk instansi.
+- [Seragam PDL](http://127.0.0.1:8000/#layanan): Pakaian Dinas Lapangan tangguh.
+- [Jas Almamater Kampus](http://127.0.0.1:8000/#layanan): Jas almamater universitas premium.
+- [Jas Almamater Sekolah](http://127.0.0.1:8000/#layanan): Jas almamater SMA/SMK.
 
-## Informasi Kontak
-- WhatsApp: +6281234567890
-- Email: info@konveksikini.id
-- Alamat: Jl. Pahlawan No. 123, Malang, Jawa Timur, Indonesia
+## Halaman Lain
+- [Portofolio](http://127.0.0.1:8000/#portofolio): Galeri hasil produksi.
+- [FAQ](http://127.0.0.1:8000/faq): Pertanyaan yang sering diajukan.
+- [Kontak WhatsApp](https://wa.me/6281234567890): Konsultasi langsung.

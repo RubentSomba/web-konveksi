@@ -322,7 +322,8 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                         </div>
                     </div>
                 </nav>
-
+                
+                <main>
                 {/* Section 1: Hero */}
                 <section id="beranda" className="relative pt-32 pb-24 lg:pt-36 lg:pb-40" style={{ backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.50), rgba(15, 23, 42, 0.70)), url('${safeSettings.hero_bg || 'images/hero_beranda.jpg'}')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -360,7 +361,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                             <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 3H5.5L2 7l3 2 1-1.5V20h12V7.5L19 9l3-2-3.5-4H14s-.5 2-2.5 2S9 3 9 3Z" /></svg>
                                         </div>
                                         <div>
-                                            <h3 className="text-white font-extrabold text-lg leading-tight">Produksi Massal</h3>
+                                            <p className="text-white font-extrabold text-lg leading-tight">Produksi Massal</p>
                                             <p className="text-slate-300 text-sm">Min. order 50 pcs, harga kompetitif</p>
                                         </div>
                                     </div>
@@ -440,12 +441,12 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                         <IconShirt className="w-6 h-6 text-white" />
                                     </div>
                                     <div className="text-5xl font-black tracking-tight mb-2">2018</div>
-                                    <div className="text-blue-100 font-semibold text-sm mb-6">
+                                    <div className="text-blue-50 font-semibold text-sm mb-6">
                                         Tahun Berdiri & Pengalaman Berkelanjutan
                                     </div>
                                 </div>
                                 <div className="pt-6 border-t border-blue-500/60">
-                                    <span className="text-xs uppercase font-bold text-blue-200 tracking-wider block mb-1">
+                                    <span className="text-xs uppercase font-bold text-blue-50 tracking-wider block mb-1">
                                         Legalitas Perusahaan
                                     </span>
                                     <span className="text-base font-bold text-white block">
@@ -512,7 +513,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                         </div>
                                         <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${item.warnaBadge}`}>{item.badge}</span>
                                     </div>
-                                    <div className="text-2xl font-black text-slate-300 mb-2 select-none">{String(idx + 1).padStart(2, '0')}</div>
+                                    <div className="text-2xl font-black text-slate-500 mb-2 select-none">{String(idx + 1).padStart(2, '0')}</div>
                                     <h3 className="text-base font-bold text-slate-900 mb-2 tracking-tight">{item.judul}</h3>
                                     <p className="text-slate-500 text-sm leading-relaxed">{item.deskripsi}</p>
                                 </div>
@@ -717,7 +718,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                         </a>
                     </div>
                 </section>
-
+                </main>
                 {/* Footer */}
                 <footer id="kontak" className="bg-slate-900 text-slate-400">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
