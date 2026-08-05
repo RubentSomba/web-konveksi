@@ -102,7 +102,7 @@ const layanan = [
         judul: 'Jas Almamater Kampus',
         deskripsi: 'Produksi jas almamater kampus/universitas berkualitas tinggi dengan pilihan bahan premium, furing rapi, dan bordir presisi.',
         badge: 'Rekomendasi',
-        warnaBadge: 'bg-sky-500 text-white',
+        warnaBadge: 'bg-sky-600 text-white',
     },
     {
         id: 'layanan-almamater-sekolah',
@@ -110,7 +110,7 @@ const layanan = [
         judul: 'Jas Almamater Sekolah',
         deskripsi: 'Pembuatan jas almamater OSIS, SMA/SMK, hingga pondok pesantren dengan harga kompetitif tanpa mengurangi kualitas.',
         badge: 'Spesialis',
-        warnaBadge: 'bg-emerald-600 text-white',
+        warnaBadge: 'bg-emerald-700 text-white',
     },
 ];
 
@@ -342,7 +342,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                     {safeSettings.hero_description}
                                 </p>
                                 <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                                    <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold text-base rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                                    <a href={linkWA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-700 hover:bg-green-600 text-white font-bold text-base rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5">
                                         <IconWA /> Konsultasi Gratis via WA
                                     </a>
                                     <a href="#layanan" id="btn-lihat-layanan" className="inline-flex items-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-base rounded-xl transition-all duration-200">
@@ -354,7 +354,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                             {/* Card Kanan — Dark Glass */}
                             <div className="flex-shrink-0 w-full max-w-sm lg:max-w-md">
                                 <div className="relative bg-slate-900/20 backdrop-blur-sm border border-white/20 rounded-3xl p-8">
-                                    <div className="absolute -top-3 right-5 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md">Garansi Kualitas</div>
+                                    <div className="absolute -top-3 right-5 bg-green-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md">Garansi Kualitas</div>
                                     <div className="absolute -bottom-3 left-5 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md">Free Ongkir Jatim</div>
                                     <div className="flex items-center gap-4 mb-6 pb-6 border-b border-white/10">
                                         <div className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center shadow-sm flex-shrink-0">
@@ -421,7 +421,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                     </p>
                                 </div>
                                 <div className="mt-8 pt-6 border-t border-slate-200/80 flex items-center justify-between">
-                                    <span className="text-xs font-semibold text-slate-400">Pabrik Konveksi Terintegrasi</span>
+                                    <span className="text-xs font-semibold text-slate-500">Pabrik Konveksi Terintegrasi</span>
                                     <a
                                         href="#layanan"
                                         className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors"
@@ -712,7 +712,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                 <section className="py-16 bg-blue-600">
                     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                         <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4 tracking-tight">Siap Memulai Pesanan Anda?</h3>
-                        <p className="text-blue-100 text-lg mb-8 max-w-xl mx-auto leading-relaxed">Hubungi tim kami sekarang dan dapatkan penawaran harga terbaik untuk kebutuhan konveksi Anda.</p>
+                        <p className="text-blue-50 text-lg mb-8 max-w-xl mx-auto leading-relaxed">Hubungi tim kami sekarang dan dapatkan penawaran harga terbaik untuk kebutuhan konveksi Anda.</p>
                         <a href={linkWA} id="btn-cta-wa-bottom" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-white hover:bg-slate-50 text-blue-600 font-bold text-base rounded-xl shadow-sm transition-all duration-200 hover:-translate-y-0.5">
                             <IconWA /> Konsultasi Gratis via WA
                         </a>
@@ -736,7 +736,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                                 <p className="text-sm leading-relaxed text-slate-400 mb-4">
                                     Mitra konveksi terpercaya untuk seragam, jas almamater, kaos partai, dan jaket. Kualitas premium, harga pabrik langsung.
                                 </p>
-                                <p className="text-xs text-slate-500">Berdiri sejak 2018 · CV. KonveksiKini Indonesia</p>
+                                <p className="text-xs text-slate-400">Berdiri sejak 2018 · CV. KonveksiKini Indonesia</p>
                             </div>
 
                             {/* Kolom 2 — Layanan (1.5/5) */}
@@ -782,7 +782,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                         </div>
 
                         {/* Divider + Copyright */}
-                        <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                        <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
                             <p>&#169; {new Date().getFullYear()} <Link className="hover:text-slate-300 transition-colors cursor-default" href={route('login')}>KonveksiKini</Link>. Seluruh hak cipta dilindungi undang-undang.</p>
                             <p className="flex items-center gap-1">Dibuat dengan <span className="text-red-400">&#9829;</span> untuk mitra bisnis Indonesia</p>
                         </div>
@@ -790,7 +790,7 @@ export default function Welcome({ auth = {}, portfolios = [], settings = {}, tes
                 </footer>
 
                 {/* Tombol WA Floating */}
-                <a href={linkWA} id="btn-wa-floating" target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-[999] w-14 h-14 bg-green-500 hover:bg-green-400 text-white rounded-2xl shadow-lg flex items-center justify-center hover:-translate-y-1 transition-all duration-200" aria-label="Hubungi via WhatsApp">
+                <a href={linkWA} id="btn-wa-floating" target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-[999] w-14 h-14 bg-green-700 hover:bg-green-600 text-white rounded-2xl shadow-lg flex items-center justify-center hover:-translate-y-1 transition-all duration-200" aria-label="Hubungi via WhatsApp">
                     <IconWA size="lg" />
                 </a>
             </div>
