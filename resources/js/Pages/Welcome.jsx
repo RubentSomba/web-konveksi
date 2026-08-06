@@ -102,7 +102,7 @@ const layanan = [
         judul: 'Jas Almamater Kampus',
         deskripsi: 'Produksi jas almamater kampus/universitas berkualitas tinggi dengan pilihan bahan premium, furing rapi, dan bordir presisi.',
         badge: 'Rekomendasi',
-        warnaBadge: 'bg-sky-600 text-white',
+        warnaBadge: 'bg-sky-700 text-white',
     },
     {
         id: 'layanan-almamater-sekolah',
